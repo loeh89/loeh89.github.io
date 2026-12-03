@@ -1,0 +1,9 @@
+{
+  "abSync": false,
+  "crossfade": false,
+  "game": true,
+  "publicScore": true,
+  "submissions": true,
+  "showMedia": true,
+  "showCommunity": true
+}

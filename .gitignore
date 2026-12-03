@@ -1,0 +1,6 @@
+# קוד הגישה לניהול: לא נכנס להיסטוריה
+data/.admin-token
+# קבצים זמניים
+data/*.tmp
+.DS_Store
+node_modules/

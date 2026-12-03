@@ -1,0 +1,359 @@
+[
+  {
+    "id": "ff1242de-4f09-45dc-84af-34027cbae371",
+    "kind": "pair",
+    "created": "2026-12-03T20:46:44.648Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "JKrDdsgXuso",
+      "title": "Stick Season",
+      "artist": "Noah Kahan",
+      "year": 2022,
+      "seg": {
+        "start": 50,
+        "end": 75
+      }
+    },
+    "b": {
+      "yt": "Xh0GyxWgKPs",
+      "title": "Boston",
+      "artist": "Stella Lefty",
+      "year": 2026,
+      "seg": {
+        "start": 40,
+        "end": 65
+      }
+    },
+    "dims": [
+      "chorus",
+      "melody"
+    ],
+    "status": "settled",
+    "region": "intl",
+    "summary": "המנגינה בפזמון של Boston מזכירה מאוד את המנגינה של Stick Season.",
+    "detail": "כשסטלה לפטי פרסמה ברשת קטע מהפזמון, מאזינים שמו לב לדמיון ללהיט של נואה קהאן, והצוות שלו פנה אליה. לפי ויקיפדיה, קהאן נוסף כשותף לכתיבה עוד לפני היציאה הרשמית. לפטי אמרה שלא חשבה על השיר שלו כשכתבה.",
+    "outcome": "הוסדר: נואה קהאן נוסף לקרדיט הכתיבה (2026)",
+    "source": "https://en.wikipedia.org/wiki/Boston_(Stella_Lefty_song)",
+    "sources": [
+      {
+        "title": "Wikipedia: Boston (Stella Lefty song)",
+        "url": "https://en.wikipedia.org/wiki/Boston_(Stella_Lefty_song)"
+      },
+      {
+        "title": "Stereogum: Stella Lefty explains why Noah Kahan got writing credit on Boston",
+        "url": "https://stereogum.com/2509213/stella-lefty-explains-why-noah-kahan-got-retroactive-writing-credit-on-boston/news"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "נקראו ויקיפדיה ו־Stereogum: שניהם מתארים אינטרפולציה של מנגינת הפזמון וקרדיט כתיבה לקהאן. התזמון הוא הערכה לפי מבנה השיר.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "aeb75a04-f955-4f52-ac31-72f8a2dfa554",
+    "kind": "pair",
+    "created": "2026-12-03T20:46:44.811Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "vZYbEL06lEU",
+      "title": "I Follow Rivers",
+      "artist": "Lykke Li",
+      "year": 2011,
+      "seg": {
+        "start": 55,
+        "end": 80
+      }
+    },
+    "b": {
+      "yt": "SD4yRDY9mek",
+      "title": "Janice STFU",
+      "artist": "Drake",
+      "year": 2026,
+      "seg": {
+        "start": 40,
+        "end": 65
+      }
+    },
+    "dims": [
+      "chorus",
+      "melody"
+    ],
+    "status": "sample",
+    "region": "intl",
+    "summary": "בפזמון של Janice STFU שרים בהאטה את המנגינה המוכרת של I Follow Rivers.",
+    "detail": "השיר מאלבום Iceman (מאי 2026) משלב אינטרפולציה של I Follow Rivers מ־2011. השיר הגיע למקום הראשון ב־Hot 100, ולייקי לי קיבלה בזכותו את הקרדיט הראשון שלה במצעד. היא סיפרה שבהתחלה חשבה שעובדים עליה, ותיארה את השיר באהדה.",
+    "outcome": "אינטרפולציה מאושרת, ליקי לי בקרדיט",
+    "source": "https://stereogum.com/2500178/drake-claims-nine-songs-in-the-top-10-earning-lykke-li-her-first-hot-100-credit-at-1/news",
+    "sources": [
+      {
+        "title": "Stereogum: Lykke Li earns her first Hot 100 credit at #1",
+        "url": "https://stereogum.com/2500178/drake-claims-nine-songs-in-the-top-10-earning-lykke-li-her-first-hot-100-credit-at-1/news"
+      },
+      {
+        "title": "Billboard Canada: Lykke Li on Drake's Janice STFU",
+        "url": "https://ca.billboard.com/music/rb-hip-hop/lykke-li-drake-iceman-janice-stfu-i-follow-rivers-1236251291/"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "נקראו Stereogum ו־Billboard: שניהם קובעים שהשיר מבצע אינטרפולציה של I Follow Rivers, וליקי לי מקבלת קרדיט. ויקיפדיה (בתוצאות החיפוש) מציינת שמדובר בפזמון. התזמון הוא הערכה.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "99f2b11c-b140-44f3-944b-80e241aa0524",
+    "kind": "pair",
+    "created": "2026-12-03T20:46:44.970Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "KJxJxr9RlKM",
+      "title": "Good Life",
+      "artist": "Inner City",
+      "year": 1988,
+      "seg": {
+        "start": 45,
+        "end": 70
+      }
+    },
+    "b": {
+      "yt": "2HTJmYFnPI0",
+      "title": "Bring Your Love",
+      "artist": "Madonna & Sabrina Carpenter",
+      "year": 2026,
+      "seg": {
+        "start": 0,
+        "end": 25
+      }
+    },
+    "dims": [
+      "sample",
+      "production"
+    ],
+    "status": "sample",
+    "region": "intl",
+    "summary": "Bring Your Love בנוי על דגימה מלהיט ההאוס של דטרויט Good Life.",
+    "detail": "הסינגל הראשון מ־Confessions II יצא ב־30 באפריל 2026 ומשתמש בדגימה מ־Good Life של Inner City מ־1988. שלושה מכותבי Good Life, ובהם קווין סונדרסון, מופיעים בזכות זה בקרדיט הכתיבה.",
+    "outcome": "דגימה מוצהרת, כותבי Good Life בקרדיט",
+    "source": "https://www.songfacts.com/facts/madonna/bring-your-love",
+    "sources": [
+      {
+        "title": "Songfacts: Bring Your Love",
+        "url": "https://www.songfacts.com/facts/madonna/bring-your-love"
+      },
+      {
+        "title": "Stereogum: Madonna – Bring Your Love (feat. Sabrina Carpenter)",
+        "url": "https://stereogum.com/2497517/madonna-bring-your-love-feat-sabrina-carpenter/music"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "נקרא Songfacts: דגימה של Good Life (1988) וקרדיט לסונדרסון, הולמן וג'קסון. Stereogum מאשר את תאריך היציאה. המקורות לא מציינים איזה חלק נדגם, ולכן התזמון הוא הערכה.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "4c0da019-00aa-4752-9083-999439e726bd",
+    "kind": "pair",
+    "created": "2026-12-03T20:46:45.127Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "05d2VwryTAA",
+      "title": "There's Your Trouble",
+      "artist": "The Chicks",
+      "year": 1998,
+      "seg": {
+        "start": 40,
+        "end": 65
+      }
+    },
+    "b": {
+      "yt": "_O6hOsiWWP8",
+      "title": "Summer You Were Mine",
+      "artist": "Stella Lefty",
+      "year": 2026,
+      "seg": {
+        "start": 40,
+        "end": 65
+      }
+    },
+    "dims": [
+      "melody"
+    ],
+    "status": "sample",
+    "region": "intl",
+    "summary": "המנגינה של Summer You Were Mine מבוססת על המנגינה של There's Your Trouble.",
+    "detail": "השיר שסוגר את האלבום Long Way Home (אוגוסט 2026) מבצע אינטרפולציה של הלהיט של The Chicks מ־1998. כשהאלבום יצא, שמות הכותבים טיה סילרס ומרק סלבי לא הופיעו בשירותי הסטרימינג. חברת התקליטים Atlantic אמרה שמדובר באינטרפולציה מאושרת ובתקלה של הפלטפורמה.",
+    "outcome": "אינטרפולציה מאושרת, כותבי המקור בקרדיט",
+    "source": "https://stereogum.com/2510239/stella-lefty-accused-of-copying-a-third-hit-song/news",
+    "sources": [
+      {
+        "title": "Stereogum: Stella Lefty accused of copying a third hit song",
+        "url": "https://stereogum.com/2510239/stella-lefty-accused-of-copying-a-third-hit-song/news"
+      },
+      {
+        "title": "Whiskey Riff: Stella Lefty confirms interpolation of The Chicks' 1998 hit",
+        "url": "https://www.whiskeyriff.com/2026/08/29/stella-lefty-confirms-new-song-is-an-interpolation-of-1998-hit-from-the-chicks-after-listeners-point-out-similarities/"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "נקרא Stereogum: Atlantic אישרה מול Rolling Stone שזו אינטרפולציה מאושרת. בתוצאות החיפוש, Whiskey Riff מוסיף שסילרס וסלבי בקרדיט. התזמון הוא הערכה.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "c78afc4b-2f67-4ade-93d2-6a725799fbfd",
+    "kind": "pair",
+    "created": "2026-12-03T20:46:45.284Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "FR-FoZzp0D8",
+      "title": "I'll Name The Dogs",
+      "artist": "Blake Shelton",
+      "year": 2017,
+      "seg": {
+        "start": 45,
+        "end": 70
+      }
+    },
+    "b": {
+      "yt": "YrclU5hs3Ak",
+      "title": "Why Wouldn't We",
+      "artist": "Stella Lefty",
+      "year": 2026,
+      "seg": {
+        "start": 35,
+        "end": 60
+      }
+    },
+    "dims": [
+      "chorus",
+      "melody",
+      "lyrics"
+    ],
+    "status": "media",
+    "region": "intl",
+    "summary": "מנגינת הפזמון ורעיון החלוקה \"אתה תעשה את זה, אני את זה\" מזכירים את I'll Name The Dogs.",
+    "detail": "לפי Stereogum (ספטמבר 2026), מאזינים הצביעו על דמיון בין מנגינות הפזמונים ועל רעיון דומה במילים. החשבון הרשמי של בלייק שלטון העלה את השיר שלו לצד קטע מהשיר של לפטי עם כיתוב בבדיחות. כותבי I'll Name The Dogs לא מופיעים בקרדיט, ולא ידוע לנו על הליך או תגובה.",
+    "outcome": "הועלה בתקשורת, אין הליך ידוע",
+    "source": "https://stereogum.com/2510571/a-fourth-stella-lefty-ripoff-accusation-has-hit-the-internet/news",
+    "sources": [
+      {
+        "title": "Stereogum: A fourth Stella Lefty accusation",
+        "url": "https://stereogum.com/2510571/a-fourth-stella-lefty-ripoff-accusation-has-hit-the-internet/news"
+      },
+      {
+        "title": "Stereogum: Stella Lefty accused of copying a third hit song",
+        "url": "https://stereogum.com/2510239/stella-lefty-accused-of-copying-a-third-hit-song/news"
+      }
+    ],
+    "confidence": "medium",
+    "evidence": "נקראו שתי כתבות Stereogum שמתארות דמיון ספציפי בפזמון ובמילים, ותגובת החשבון של שלטון. אין קרדיט ואין הליך, ולכן זה media. התזמון הוא הערכה.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "26b596d4-c920-4cd8-8121-3a2de51483b6",
+    "kind": "pair",
+    "created": "2026-12-03T20:53:18.549Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "u8Y-n6tSG6Q",
+      "title": "לופ שלא נגמר",
+      "artist": "עדן בן זקן",
+      "year": 2026,
+      "seg": {
+        "start": 40,
+        "end": 65
+      }
+    },
+    "b": {
+      "yt": "0UbE516M6C8",
+      "title": "סדום",
+      "artist": "עדן בן זקן",
+      "year": 2026,
+      "seg": {
+        "start": 45,
+        "end": 70
+      }
+    },
+    "dims": [
+      "melody",
+      "chorus"
+    ],
+    "status": "community",
+    "region": "il",
+    "summary": "שני שירים חדשים של עדן בן זקן מאותה שנה. בפזמון של \"סדום\" שומעים מנגינה שמזכירה את \"לופ שלא נגמר\".",
+    "detail": "\"לופ שלא נגמר\" יצא כסינגל ב־2026, ו\"סדום\" הוא שיר הנושא של האלבום העשירי של בן זקן, שיצא ב־1 בדצמבר 2026. לשני השירים יש כותבים שונים. הדמיון הוצע בהאזנה של עורך האתר, ולא מצאנו עליו כתבה או דיון.",
+    "outcome": "הצעת עורך האתר, לא הועלה בתקשורת",
+    "source": "https://he.wikipedia.org/wiki/%D7%A1%D7%93%D7%95%D7%9D_(%D7%90%D7%9C%D7%91%D7%95%D7%9D_%D7%A9%D7%9C_%D7%A2%D7%93%D7%9F_%D7%91%D7%9F_%D7%96%D7%A7%D7%9F)",
+    "sources": [
+      {
+        "title": "ויקיפדיה: סדום (אלבום של עדן בן זקן)",
+        "url": "https://he.wikipedia.org/wiki/%D7%A1%D7%93%D7%95%D7%9D_(%D7%90%D7%9C%D7%91%D7%95%D7%9D_%D7%A9%D7%9C_%D7%A2%D7%93%D7%9F_%D7%91%D7%9F_%D7%96%D7%A7%D7%9F)"
+      },
+      {
+        "title": "ישראל היום: על \"לופ שלא נגמר\"",
+        "url": "https://www.israelhayom.co.il/culture/music/article/20719115"
+      }
+    ],
+    "confidence": "medium",
+    "evidence": "הזוג הוצע בהאזנה של בעל האתר. לא נמצא מקור שמדבר על הדמיון. המקורות מתעדים רק את השירים: ויקיפדיה (סדום, יצא ב־1.12.2026) וישראל היום (לופ שלא נגמר, 2026). המימדים והתזמון הם הערכה, וכדאי לבדוק אותם באוזן.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "75008d65-f6eb-48ce-91cf-49889b64b2c1",
+    "kind": "pair",
+    "created": "2026-12-03T20:53:18.707Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "b4iVv91Z6lY",
+      "title": "SWIM",
+      "artist": "BTS",
+      "year": 2026,
+      "seg": {
+        "start": 40,
+        "end": 65
+      }
+    },
+    "b": {
+      "yt": "q_nueiDrCAM",
+      "title": "Spotlight",
+      "artist": "Mergui",
+      "year": 2026,
+      "seg": {
+        "start": 35,
+        "end": 60
+      }
+    },
+    "dims": [
+      "melody",
+      "chorus"
+    ],
+    "status": "community",
+    "region": "il",
+    "summary": "בפזמון של Spotlight של מרגי שומעים מנגינה ואווירה שמזכירות את SWIM של BTS.",
+    "detail": "SWIM יצא במרץ 2026 כסינגל הראשון מהאלבום Arirang של BTS. Spotlight יצא בסתיו 2026 כסינגל הראשון מה־EP של מרגי, Gut Feeling. הדמיון הוצע בהאזנה של עורך האתר, ולא מצאנו עליו כתבה או דיון.",
+    "outcome": "הצעת עורך האתר, לא הועלה בתקשורת",
+    "source": "https://en.wikipedia.org/wiki/Swim_(BTS_song)",
+    "sources": [
+      {
+        "title": "Wikipedia: Swim (BTS song)",
+        "url": "https://en.wikipedia.org/wiki/Swim_(BTS_song)"
+      },
+      {
+        "title": "uDiscover Music: Mergui announces Gut Feeling EP, shares Spotlight",
+        "url": "https://www.udiscovermusic.com/?p=2768499"
+      }
+    ],
+    "confidence": "medium",
+    "evidence": "הזוג הוצע בהאזנה של בעל האתר. לא נמצא מקור שמדבר על הדמיון. המקורות מתעדים רק את השירים: SWIM יצא ב־20.3.2026, ו־Spotlight יצא בסביבות אוקטובר 2026. המימדים והתזמון הם הערכה.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  }
+]

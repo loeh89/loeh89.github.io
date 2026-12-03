@@ -1,0 +1,568 @@
+[
+ {
+  "id": "toy-seven-nation-army",
+  "a": "stripes-seven-nation",
+  "b": "netta-toy",
+  "region": "il",
+  "status": "settled",
+  "featured": true,
+  "dims": [
+   "beat",
+   "melody"
+  ],
+  "summary": "הקצב והמבנה של הפזמון ב־TOY מול הריף המפורסם של Seven Nation Army.",
+  "detail": "ב־2018 שלחה Universal מכתב התראה לכותבי TOY (דורון מדלי וסתיו בגר) בטענה לדמיון בקצב ובטמפו. ב־2019 הוסדר העניין והוספו קרדיטים לג'ק ווייט. גורמים בתעשייה ציינו שהוספת הקרדיט אינה הודאה בהעתקה.",
+  "outcome": "הוסדר: נוסף קרדיט כתיבה לג'ק ווייט (2019)",
+  "sources": [
+   {
+    "title": "JTA: Jack White gets writing credit for Toy",
+    "url": "https://jta.org/quick-reads/jack-white-gets-writing-credit-for-the-israeli-eurovision-winning-song-toy-after-plagiarism-dispute"
+   },
+   {
+    "title": "Jerusalem Post: Does Toy sound like Seven Nation Army?",
+    "url": "https://m.jpost.com/OMG/Does-Toy-sound-like-Seven-Nation-Army-561473"
+   },
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 22
+  },
+  "segB": {
+   "start": 62,
+   "end": 84
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "ginza-af-ehad",
+  "a": "balvin-ginza",
+  "b": "adam-af-ehad",
+  "region": "il",
+  "status": "media",
+  "dims": [
+   "intro",
+   "production"
+  ],
+  "summary": "הפתיחה של \"אף אחד לא יושב פה\" מול הפתיחה של Ginza.",
+  "detail": "בכתבה ב־mako מ־2017 נכתב שבלחיצה על play הפתיחה מזכירה מאוד את Ginza של J Balvin. לא ידוע לנו על טענה משפטית בעניין.",
+  "outcome": "הועלה בתקשורת, אין הליך ידוע",
+  "sources": [
+   {
+    "title": "mako: השירים שדומים מדי ללהיטים אחרים (2017)",
+    "url": "https://www.mako.co.il/music-Magazine/specials/Article-f3dff11f8cf2f51006.htm"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 20
+  },
+  "segB": {
+   "start": 0,
+   "end": 20
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "fastcar-tavoi",
+  "a": "jonasblue-fastcar",
+  "b": "golan-tavoi",
+  "region": "il",
+  "status": "media",
+  "dims": [
+   "melody",
+   "production"
+  ],
+  "summary": "הגרסה הטרופית של Fast Car מול \"תבואי היום\".",
+  "detail": "כתבה ב־mako מ־2017 תיארה את \"תבואי היום\" כדומה מאוד לגרסה של Jonas Blue ל־Fast Car (שבמקור של טרייסי צ'פמן). לא ידוע לנו על טענה משפטית בעניין.",
+  "outcome": "הועלה בתקשורת, אין הליך ידוע",
+  "sources": [
+   {
+    "title": "mako: השירים שדומים מדי ללהיטים אחרים (2017)",
+    "url": "https://www.mako.co.il/music-Magazine/specials/Article-f3dff11f8cf2f51006.htm"
+   }
+  ],
+  "segA": {
+   "start": 40,
+   "end": 65
+  },
+  "segB": {
+   "start": 45,
+   "end": 70
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "scream-eilat",
+  "a": "william-scream",
+  "b": "benzaken-eilat",
+  "region": "il",
+  "status": "media",
+  "dims": [
+   "beat",
+   "production"
+  ],
+  "summary": "הביט והקריאה הרובוטית ב\"כולם באילת\" מול Scream & Shout.",
+  "detail": "לפי כתבה ב־mako מ־2017, הביט נשמע דומה והקריאה הרובוטית \"Summer time\" מזכירה את המקור. לא ידוע לנו על טענה משפטית בעניין.",
+  "outcome": "הועלה בתקשורת, אין הליך ידוע",
+  "sources": [
+   {
+    "title": "mako: השירים שדומים מדי ללהיטים אחרים (2017)",
+    "url": "https://www.mako.co.il/music-Magazine/specials/Article-f3dff11f8cf2f51006.htm"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 25
+  },
+  "segB": {
+   "start": 0,
+   "end": 25
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "trainor-ulai-nedaber",
+  "a": "trainor-lose-you",
+  "b": "guedj-ulai",
+  "region": "il",
+  "status": "media",
+  "dims": [
+   "chorus",
+   "beat"
+  ],
+  "summary": "הפזמון והקצב של \"אולי נדבר\" מול Like I'm Gonna Lose You.",
+  "detail": "באתר פרוגי (2020) נכתב שהקצב, הפזמון והשירה דומים מאוד. לא ידוע לנו על טענה משפטית בעניין.",
+  "outcome": "הועלה בתקשורת, אין הליך ידוע",
+  "sources": [
+   {
+    "title": "פרוגי: נשמע מוכר (2020)",
+    "url": "https://www.frogi.co.il/music/global/31556"
+   }
+  ],
+  "segA": {
+   "start": 50,
+   "end": 75
+  },
+  "segB": {
+   "start": 50,
+   "end": 75
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "im-ninalu-paid-in-full",
+  "a": "haza-im-ninalu",
+  "b": "ericb-paid-coldcut",
+  "region": "il",
+  "status": "sample",
+  "dims": [
+   "sample"
+  ],
+  "summary": "הקול של עפרה חזה ב\"אם ננעלו\", כפי שנדגם ברמיקס של Coldcut ל־Paid in Full.",
+  "detail": "הרמיקס \"Seven Minutes of Madness\" של Coldcut ל־Paid in Full (אריק בי וראקים) שילב דגימה של השורה \"אם ננעלו דלתי נדיבים\" בביצוע של עפרה חזה. זו אחת הדגימות הישראליות המפורסמות בהיפ־הופ.",
+  "outcome": "דגימה מוכרת",
+  "sources": [
+   {
+    "title": "mako: סימפול שירים ישראלים במוזיקה העולמית",
+    "url": "https://www.mako.co.il/special-love-israel/articles/Article-bf25bf9cf24c851006.htm"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 25
+  },
+  "segB": {
+   "start": 30,
+   "end": 55
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "king-melech-haolam",
+  "a": "whiteplains-king",
+  "b": "artzi-melech",
+  "region": "il",
+  "status": "official",
+  "dims": [
+   "melody",
+   "chorus"
+  ],
+  "summary": "\"מלך העולם\" היא הגרסה העברית של When You Are a King.",
+  "detail": "שלמה ארצי ביצע גרסה עברית ל־When You Are a King של White Plains (1971). המנגינה זהה בכוונה, וזו דוגמה לעיבוד מוצהר ולא לדמיון מקרי.",
+  "outcome": "עיבוד מוצהר",
+  "sources": [
+   {
+    "title": "Wikipedia: When You Are a King",
+    "url": "https://en.wikipedia.org/wiki/When_You_Are_a_King"
+   }
+  ],
+  "segA": {
+   "start": 40,
+   "end": 65
+  },
+  "segB": {
+   "start": 40,
+   "end": 65
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "blurred-lines",
+  "a": "gaye-got-to-give",
+  "b": "thicke-blurred",
+  "region": "intl",
+  "status": "ruled",
+  "featured": true,
+  "dims": [
+   "beat",
+   "production"
+  ],
+  "summary": "הגרוב, הקאובל והתחושה הכללית של Blurred Lines מול Got to Give It Up.",
+  "detail": "ב־2015 קבע חבר מושבעים בארה\"ב שהשיר Blurred Lines מפר את זכויות היוצרים של Got to Give It Up, וב־2018 אושר פסק הדין בערעור. התיק עורר ויכוח גדול בעולם המוזיקה, כי לטענת רבים הוא הגן על \"סגנון\" ולא על מנגינה.",
+  "outcome": "נפסק לטובת יורשי מרווין גיי (2015, אושר ב־2018)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 25
+  },
+  "segB": {
+   "start": 0,
+   "end": 25
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "my-sweet-lord",
+  "a": "chiffons-so-fine",
+  "b": "harrison-sweet-lord",
+  "region": "intl",
+  "status": "ruled",
+  "dims": [
+   "melody"
+  ],
+  "summary": "המנגינה של My Sweet Lord מול He's So Fine.",
+  "detail": "ב־1976 קבע בית משפט בארה\"ב שג'ורג' הריסון העתיק את המנגינה \"באופן לא מודע\" (subconscious plagiarism). זה אחד התקדימים המפורסמים בתחום.",
+  "outcome": "נפסק: העתקה לא מודעת (1976)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 25
+  },
+  "segB": {
+   "start": 44,
+   "end": 70
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "stairway-taurus",
+  "a": "spirit-taurus",
+  "b": "zep-stairway",
+  "region": "intl",
+  "status": "ruled",
+  "dims": [
+   "intro",
+   "chords"
+  ],
+  "summary": "הארפג'ו הפותח של Stairway to Heaven מול קטע הגיטרה ב־Taurus.",
+  "detail": "ב־2016 קבע חבר מושבעים שלד זפלין לא הפרו את זכויות היוצרים, וב־2020 אישר בית משפט לערעורים את ההחלטה. הדוגמה מראה שדמיון שומעים אינו בהכרח הפרה.",
+  "outcome": "נפסק לטובת לד זפלין: אין הפרה (2016, אושר ב־2020)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 44,
+   "end": 70
+  },
+  "segB": {
+   "start": 0,
+   "end": 26
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "thinking-out-loud",
+  "a": "gaye-get-it-on",
+  "b": "sheeran-thinking",
+  "region": "intl",
+  "status": "ruled",
+  "dims": [
+   "chords",
+   "beat"
+  ],
+  "summary": "מהלך האקורדים והקצב של Thinking Out Loud מול Let's Get It On.",
+  "detail": "ב־2023 קבע חבר מושבעים בניו יורק שאד שירן לא העתיק את Let's Get It On. ההגנה טענה שמהלך האקורדים הוא אבן בניין נפוצה במוזיקה.",
+  "outcome": "נפסק לטובת אד שירן: אין הפרה (2023)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 25
+  },
+  "segB": {
+   "start": 10,
+   "end": 35
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "dark-horse",
+  "a": "flame-joyful",
+  "b": "perry-dark-horse",
+  "region": "intl",
+  "status": "ruled",
+  "dims": [
+   "beat",
+   "melody"
+  ],
+  "summary": "הריף החוזר של Dark Horse מול הביט של Joyful Noise.",
+  "detail": "ב־2019 קבע חבר מושבעים שהייתה הפרה, אבל ב־2020 ביטלה השופטת את הפסיקה, וב־2022 אישר זאת בית המשפט לערעורים. לפי ההחלטה, ריף של שמונה תווים פשוטים אינו מוגן.",
+  "outcome": "הפסיקה בוטלה: אין הפרה (2020, אושר ב־2022)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 22
+  },
+  "segB": {
+   "start": 40,
+   "end": 62
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "stay-with-me",
+  "a": "petty-back-down",
+  "b": "smith-stay",
+  "region": "intl",
+  "status": "settled",
+  "dims": [
+   "melody",
+   "chorus"
+  ],
+  "summary": "המנגינה של הפזמון ב־Stay With Me מול I Won't Back Down.",
+  "detail": "ב־2015 הוסדר העניין מחוץ לבית המשפט. טום פטי וג'ף לין הוספו לקרדיטים, ופטי עצמו אמר שלדעתו זה היה דמיון מקרי.",
+  "outcome": "הוסדר: נוסף קרדיט (2015)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 38,
+   "end": 60
+  },
+  "segB": {
+   "start": 52,
+   "end": 75
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "ice-ice-baby",
+  "a": "queen-pressure",
+  "b": "vanilla-ice",
+  "region": "intl",
+  "status": "settled",
+  "dims": [
+   "sample",
+   "beat"
+  ],
+  "summary": "קו הבס של Ice Ice Baby מול Under Pressure.",
+  "detail": "קו הבס של Under Pressure נדגם בלי אישור. ההסדר הוסיף את קווין ואת דייוויד בואי לקרדיטים.",
+  "outcome": "הוסדר: נוסף קרדיט",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 20
+  },
+  "segB": {
+   "start": 8,
+   "end": 28
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "good-4-u",
+  "a": "paramore-misery",
+  "b": "rodrigo-good4u",
+  "region": "intl",
+  "status": "settled",
+  "dims": [
+   "chords",
+   "melody"
+  ],
+  "summary": "האנרגיה והמהלך של good 4 u מול Misery Business.",
+  "detail": "ב־2021 נוספו הייילי וויליאמס וג'וש פארו מ־Paramore לקרדיטים של good 4 u.",
+  "outcome": "נוסף קרדיט (2021)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 55,
+   "end": 78
+  },
+  "segB": {
+   "start": 55,
+   "end": 78
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "creep-air",
+  "a": "hollies-air",
+  "b": "radiohead-creep",
+  "region": "intl",
+  "status": "settled",
+  "dims": [
+   "chords",
+   "melody"
+  ],
+  "summary": "מהלך האקורדים והמנגינה של Creep מול The Air That I Breathe.",
+  "detail": "כותבי The Air That I Breathe, אלברט האמונד ומייק הייזלווד, נוספו לקרדיטים של Creep בעקבות הסדר.",
+  "outcome": "הוסדר: נוסף קרדיט",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 25
+  },
+  "segB": {
+   "start": 0,
+   "end": 25
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "bitter-sweet",
+  "a": "oldham-last-time",
+  "b": "verve-bss",
+  "region": "intl",
+  "status": "sample",
+  "dims": [
+   "sample",
+   "intro"
+  ],
+  "summary": "קטע הכינורות של Bitter Sweet Symphony, שנדגם מהעיבוד התזמורתי ל־The Last Time.",
+  "detail": "The Verve קיבלו רישיון לדגימה, אבל לטענת בעלי הזכויות השתמשו ביותר ממה שסוכם, והקרדיטים עברו לג'אגר וריצ'רדס. ב־2019 ויתרו השניים על התמלוגים והחזירו את הקרדיט לריצ'רד אשקרופט.",
+  "outcome": "דגימה. הקרדיט הוחזר ב־2019",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 30
+  },
+  "segB": {
+   "start": 0,
+   "end": 30
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "photograph-amazing",
+  "a": "cardle-amazing",
+  "b": "sheeran-photograph",
+  "region": "intl",
+  "status": "settled",
+  "dims": [
+   "chorus",
+   "melody"
+  ],
+  "summary": "הפזמון של Photograph מול Amazing.",
+  "detail": "כותבי Amazing תבעו את שירן ב־2016, והעניין הוסדר ב־2017 בתוספת קרדיטים.",
+  "outcome": "הוסדר (2017)",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   }
+  ],
+  "segA": {
+   "start": 55,
+   "end": 80
+  },
+  "segB": {
+   "start": 60,
+   "end": 85
+  },
+  "timing": "estimated"
+ },
+ {
+  "id": "come-as-you-are",
+  "a": "killing-joke-eighties",
+  "b": "nirvana-come",
+  "region": "intl",
+  "status": "media",
+  "dims": [
+   "intro"
+  ],
+  "summary": "ריף הגיטרה של Come As You Are מול Eighties.",
+  "detail": "הדמיון בין הריפים מוכר ונדון רבות. לפי הדיווחים, לא הוגשה תביעה.",
+  "outcome": "נדון בתקשורת, לא הוגשה תביעה",
+  "sources": [
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   },
+   {
+    "title": "Wikipedia: List of songs subject to plagiarism disputes",
+    "url": "https://en.wikipedia.org/wiki/List_of_songs_subject_to_plagiarism_disputes"
+   },
+   {
+    "title": "Tone Deaf: 12 songs that sound suspiciously similar",
+    "url": "https://tonedeaf.com.au/12-songs-sound-suspiciously-similar/"
+   }
+  ],
+  "segA": {
+   "start": 0,
+   "end": 20
+  },
+  "segB": {
+   "start": 0,
+   "end": 20
+  },
+  "timing": "estimated"
+ }
+]

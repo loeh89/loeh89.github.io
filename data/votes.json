@@ -1,0 +1,28 @@
+{
+  "photograph-amazing": {
+    "counts": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total": 1,
+    "voters": [
+      "0605102851fa32f3"
+    ]
+  },
+  "dark-horse": {
+    "counts": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "total": 1,
+    "voters": [
+      "27565b73a04a180a"
+    ]
+  }
+}

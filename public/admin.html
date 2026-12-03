@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ניהול | נשמע מוכר</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+<style>
+  .adm-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+  .row{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+  .row h3{margin:0}
+  .pairlist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .pairlist button{font-size:.85rem}
+  .pairlist .v{border-color:var(--ok)}
+  .pairlist .h{opacity:.55;border-style:dashed}
+  .adm-progress{display:grid;gap:8px;margin-bottom:10px}
+  .adm-progress .dist-bar{height:12px}
+  table{width:100%;border-collapse:collapse;font-size:.92rem}
+  td,th{border-bottom:1px solid var(--line);padding:8px;text-align:start;vertical-align:top}
+</style>
+</head>
+<body data-page="admin">
+<header class="top"><a href="/" class="brand"><span>נשמע מוכר<span class="q">?</span> · ניהול</span></a></header>
+<main id="main" tabindex="-1">
+  <section id="login" class="form" style="max-width:420px;margin-top:40px">
+    <h1>כניסה לניהול</h1>
+    <div class="field"><label for="tok">קוד גישה</label><input id="tok" class="input" type="password" autocomplete="off" dir="ltr"><span class="hint">הקוד נמצא בקובץ <code>data/.admin-token</code> בתיקיית הפרויקט.</span></div>
+    <button class="btn primary" id="go">כניסה</button><p id="lerr" class="err"></p>
+  </section>
+  <section id="app" hidden>
+    <div class="adm-tabs" role="tablist">
+      <button class="chip" role="tab" data-tab="timing" aria-pressed="true">אימות תזמונים</button>
+      <button class="chip" role="tab" data-tab="subs" aria-pressed="false">הגשות <span id="nsubs"></span></button>
+      <button class="chip" role="tab" data-tab="reports" aria-pressed="false">פניות <span id="nrep"></span></button>
+      <button class="chip" role="tab" data-tab="flags" aria-pressed="false">מתגים</button>
+    </div>
+    <div id="pane"></div>
+  </section>
+</main>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/app.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>
