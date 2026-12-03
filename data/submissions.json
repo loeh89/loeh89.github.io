@@ -3,7 +3,7 @@
     "id": "ff1242de-4f09-45dc-84af-34027cbae371",
     "kind": "pair",
     "created": "2026-12-03T20:46:44.648Z",
-    "state": "pending",
+    "state": "approved",
     "pairId": "",
     "a": {
       "yt": "JKrDdsgXuso",
@@ -11,8 +11,8 @@
       "artist": "Noah Kahan",
       "year": 2022,
       "seg": {
-        "start": 50,
-        "end": 75
+        "start": 85.8,
+        "end": 97.6
       }
     },
     "b": {
@@ -21,13 +21,13 @@
       "artist": "Stella Lefty",
       "year": 2026,
       "seg": {
-        "start": 40,
+        "start": 45,
         "end": 65
       }
     },
     "dims": [
-      "chorus",
-      "melody"
+      "melody",
+      "chorus"
     ],
     "status": "settled",
     "region": "intl",
@@ -258,7 +258,7 @@
     "id": "26b596d4-c920-4cd8-8121-3a2de51483b6",
     "kind": "pair",
     "created": "2026-12-03T20:53:18.549Z",
-    "state": "pending",
+    "state": "approved",
     "pairId": "",
     "a": {
       "yt": "u8Y-n6tSG6Q",
@@ -266,8 +266,8 @@
       "artist": "עדן בן זקן",
       "year": 2026,
       "seg": {
-        "start": 40,
-        "end": 65
+        "start": 40.9,
+        "end": 65.3
       }
     },
     "b": {
@@ -276,8 +276,8 @@
       "artist": "עדן בן זקן",
       "year": 2026,
       "seg": {
-        "start": 45,
-        "end": 70
+        "start": 14.6,
+        "end": 33
       }
     },
     "dims": [
@@ -353,6 +353,362 @@
     ],
     "confidence": "medium",
     "evidence": "הזוג הוצע בהאזנה של בעל האתר. לא נמצא מקור שמדבר על הדמיון. המקורות מתעדים רק את השירים: SWIM יצא ב־20.3.2026, ו־Spotlight יצא בסביבות אוקטובר 2026. המימדים והתזמון הם הערכה.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "452b794f-e484-4118-9e19-25e508db4236",
+    "kind": "pair",
+    "created": "2026-12-03T21:38:21.719Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "ttuRcl1dK1M",
+      "title": "Pello Joxepe",
+      "artist": "Paco Ibañez",
+      "year": 1962,
+      "seg": {
+        "start": 0,
+        "end": 30
+      }
+    },
+    "b": {
+      "yt": "IUxt7faTExY",
+      "title": "ירושלים של זהב",
+      "artist": "שולי נתן",
+      "year": 1967,
+      "seg": {
+        "start": 0,
+        "end": 30
+      }
+    },
+    "dims": [
+      "melody"
+    ],
+    "status": "media",
+    "region": "il",
+    "summary": "המנגינה של \"ירושלים של זהב\" מול שיר הערש הבאסקי Pello Joxepe, ששמר שמעה בישראל בתחילת שנות ה־60.",
+    "detail": "Pello Joxepe הוא שיר עם באסקי מסורתי. הזמר הבאסקי פאקו איבניס ביצע אותו בישראל ב־1962, ולפי הדיווחים נעמי שמר שמעה אותו אז. שנים אחר כך הכירה שמר בכך שמרכיבים מהמנגינה נכנסו ללחן של \"ירושלים של זהב\" בלי כוונה, והביעה צער על כך. איבניס אמר שאין לו טענות ושהוא שמח שהמנגינה תרמה לשיר. השנה של השיר הבאסקי כאן היא שנת הביצוע בישראל; השיר עצמו ותיק יותר.",
+    "outcome": "שמר הכירה בהשפעה; איבניס אמר שאין לו טענות",
+    "source": "https://en.wikipedia.org/wiki/Jerusalem_of_Gold",
+    "sources": [
+      {
+        "title": "Wikipedia: Jerusalem of Gold",
+        "url": "https://en.wikipedia.org/wiki/Jerusalem_of_Gold"
+      },
+      {
+        "title": "Haaretz: Naomi Shemer had no reason to feel bad, says Basque singer (2005)",
+        "url": "https://web.archive.org/web/20100523091026/http://www.haaretz.com/news/naomi-shemer-had-no-reason-to-feel-bad-says-basque-singer-1.157926"
+      },
+      {
+        "title": "ynet: על מקור המנגינה",
+        "url": "https://www.ynet.co.il/articles/0,7340,L-3814051,00.html"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "נקרא בוויקיפדיה (Jerusalem of Gold, פרק History) שמצטט את הארץ 2005 ואת הבלוג של זאב גלילי: שמר הכירה בהשפעה, איבניס הגיב. ynet מביא גרסה שבה שמר הכחישה בעבר; ציינתי שההכרה באה מאוחר יותר. סרטון השיר הבאסקי הוא זה שוויקיפדיה עצמה מצטטת. השנה 1962 היא שנת הביצוע בישראל (שיר עם, אין שנת יציאה). התזמון הוא הערכה: הבית הראשון בשני השירים.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "fbd8a8fc-85be-4bb2-9723-aa71c787cd5f",
+    "kind": "pair",
+    "created": "2026-12-03T21:38:21.892Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "vlrE48oFwk4",
+      "title": "חתונת השנה",
+      "artist": "איתי לוי ואייל גולן",
+      "year": 2017,
+      "seg": {
+        "start": 45,
+        "end": 70
+      }
+    },
+    "b": {
+      "yt": "s9P83Nl6D1M",
+      "title": "RÓA",
+      "artist": "VÆB",
+      "year": 2025,
+      "seg": {
+        "start": 40,
+        "end": 65
+      }
+    },
+    "dims": [
+      "chorus",
+      "melody",
+      "beat"
+    ],
+    "status": "media",
+    "region": "il",
+    "summary": "השיר האיסלנדי באירוויזיון 2025 מול \"חתונת השנה\": מאזינים בישראל הצביעו על דמיון בפזמון, בקצב ובמוטיב המרכזי.",
+    "detail": "אחרי שנחשף השיר של איסלנד לאירוויזיון 2025, מאזינים בישראל השוו אותו ללהיט של איתי לוי ואייל גולן. הפזמונאי אופיר כהן טען שהלחן דומה מאוד ופנה לאיגוד השידור האירופי (EBU) בבקשה לבדוק, ונאמר שהוא שוקל צעדים משפטיים. לא דווח על הליך שהוגש. איתי לוי עצמו הגיב בהומור בסרטון שבו שר את \"חתונת השנה\" על רקע המנגינה האיסלנדית.",
+    "outcome": "נטען בתקשורת; פנייה ל־EBU, בלי הליך משפטי ידוע",
+    "source": "https://www.maariv.co.il/culture/music/article-1197625",
+    "sources": [
+      {
+        "title": "מעריב: אירוויזיון 2025 בבית משפט? איסלנד ו\"חתונת השנה\"",
+        "url": "https://www.maariv.co.il/culture/music/article-1197625"
+      },
+      {
+        "title": "ice: איתי לוי מגיב לשיר האיסלנדי",
+        "url": "https://www.ice.co.il/tv/news/article/1065279"
+      }
+    ],
+    "confidence": "medium",
+    "evidence": "שני מקורות תקשורת נפרדים שנקראו במלואם: מעריב (18.5.2025, דמיון בפזמון, בקצב ובמוטיב המרכזי, פנייה ל־EBU) ו־ice (19.5.2025, תגובת איתי לוי). השנה 2017 לפי ice (גולן הזמין את לוי לשיר ב־2017) ותאריך הסרטון הרשמי. התזמון הוא הערכה של אזור הפזמון הראשון.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "6098078e-8965-480e-8774-46074d3d2adc",
+    "kind": "pair",
+    "created": "2026-12-03T21:38:22.080Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "GeH-ObndT7M",
+      "title": "Oh Why",
+      "artist": "Sami Switch",
+      "year": 2015,
+      "seg": {
+        "start": 50,
+        "end": 72
+      }
+    },
+    "b": {
+      "yt": "JGwWNGJdvx8",
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "year": 2017,
+      "seg": {
+        "start": 72,
+        "end": 94
+      }
+    },
+    "dims": [
+      "melody",
+      "chorus"
+    ],
+    "status": "ruled",
+    "region": "intl",
+    "summary": "הביטוי \"Oh I\" ב־Shape of You מול \"Oh why\" בשיר של Sami Switch, שנידונו בבית המשפט העליון בלונדון.",
+    "detail": "סמי צ'וקרי (Sami Switch) ורוס אודונוהיו טענו ששורות וביטויים מ־Shape of You דומים לשיר שלהם Oh Why מ־2015, בעיקר הביטוי החוזר \"Oh I\". באפריל 2022 קבע השופט שיש דמיון בביטוי הקצר, אבל שהוא מגיע ממקורות אחרים, ושהכותבים לא הסתמכו על Oh Why, לא במכוון ולא בתת־מודע.",
+    "outcome": "נפסק: אין הפרה (בית המשפט העליון בלונדון, 6 באפריל 2022)",
+    "source": "https://en.wikipedia.org/wiki/Shape_of_You",
+    "sources": [
+      {
+        "title": "Wikipedia: Shape of You (Copyright trial)",
+        "url": "https://en.wikipedia.org/wiki/Shape_of_You"
+      },
+      {
+        "title": "פסק הדין: Sheeran v Chokri [2022] EWHC 827 (Ch)",
+        "url": "https://www.bailii.org/ew/cases/EWHC/Ch/2022/827.html"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "פרק Copyright trial בוויקיפדיה נקרא: הטענה על ביטוי ה־\"Oh I\", פסק הדין מ־6.4.2022 שלפיו אין הפרה. שנת Oh Why (2015) מאותו מקור. התזמון הוא הערכה של אזור הפוסט־פזמון בשני השירים.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "91e4d941-c4fe-4fb4-9e1f-a833cd92c0e0",
+    "kind": "pair",
+    "created": "2026-12-03T21:38:22.237Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "FrLequ6dUdM",
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "year": 1999,
+      "seg": {
+        "start": 55,
+        "end": 77
+      }
+    },
+    "b": {
+      "yt": "JGwWNGJdvx8",
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "year": 2017,
+      "seg": {
+        "start": 38,
+        "end": 60
+      }
+    },
+    "dims": [
+      "melody",
+      "lyrics"
+    ],
+    "status": "sample",
+    "region": "intl",
+    "summary": "המקצב של שורות הקדם־פזמון ב־Shape of You מול No Scrubs של TLC, שכותביו קיבלו קרדיט.",
+    "detail": "המקצב של שורות הקדם־פזמון ב־Shape of You (\"Boy, let's not talk too much\") הושווה ל־No Scrubs. לפי ויקיפדיה שילב שירן אינטרפולציה של No Scrubs בחלק מהמנגינה, וכותבי השיר של TLC נוספו לקרדיטים. קנדי בורוס, אחת הכותבות, סיפרה שהמשא ומתן התחיל לפני יציאת השיר והסתיים אחריה.",
+    "outcome": "אינטרפולציה בקרדיט: כותבי No Scrubs נוספו לכותבי השיר",
+    "source": "https://en.wikipedia.org/wiki/Shape_of_You",
+    "sources": [
+      {
+        "title": "Wikipedia: Shape of You",
+        "url": "https://en.wikipedia.org/wiki/Shape_of_You"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "נקרא בוויקיפדיה (Shape of You): השוואת המקצב לקדם־הפזמון, אינטרפולציה וקרדיט לבורוס, קוטל ובריגס. סרטון רשמי מערוץ TLC. התזמון הוא הערכה: קדם־הפזמון ב־Shape of You ופזמון No Scrubs.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "6feb06f1-e453-42c3-8e07-c91fdb3aff90",
+    "kind": "pair",
+    "created": "2026-12-03T21:38:22.412Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "7sNS0AH1OXY",
+      "title": "I Don't Believe You Want To Get Up And Dance (Oops Up Side Your Head)",
+      "artist": "The Gap Band",
+      "year": 1979,
+      "seg": {
+        "start": 0,
+        "end": 25
+      }
+    },
+    "b": {
+      "yt": "OPf0YbXqDm0",
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson ft. Bruno Mars",
+      "year": 2014,
+      "seg": {
+        "start": 60,
+        "end": 85
+      }
+    },
+    "dims": [
+      "beat",
+      "production"
+    ],
+    "status": "settled",
+    "region": "intl",
+    "summary": "הגרוב של Uptown Funk מול Oops Up Side Your Head של The Gap Band, שכותביו נוספו לקרדיטים ב־2015.",
+    "detail": "באפריל 2015 נוספו חמשת הכותבים של Oops Up Side Your Head (1979) לקרדיטים של Uptown Funk, אחרי טענה שהוגשה בשמם. מבקרים העירו שהשירים לא נשמעים דומים במיוחד, ולכן זו דוגמה טובה להאזנה עצמית.",
+    "outcome": "הוסדר: נוספו קרדיטים לכותבי The Gap Band (אפריל 2015)",
+    "source": "https://en.wikipedia.org/wiki/Oops_Up_Side_Your_Head",
+    "sources": [
+      {
+        "title": "Wikipedia: Oops Up Side Your Head",
+        "url": "https://en.wikipedia.org/wiki/Oops_Up_Side_Your_Head"
+      },
+      {
+        "title": "Stereogum: The Gap Band awarded a writing credit on Uptown Funk",
+        "url": "https://stereogum.com/1798435/the-gap-band-awarded-a-writing-credit-on-uptown-funk/news"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "ויקיפדיה (Oops Up Side Your Head) נקראה: השיר מ־1979 והקרדיט ב־Uptown Funk מאפריל 2015. סיכום תוצאות החיפוש (Stereogum, Time, Music Week) מוסיף שהטענה הוגשה דרך Minder Music. היא לא מפרטת מה בדיוק דומה, ולכן התזמון הוא הערכה גסה.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "7c1d7cd6-6b17-4a5a-837b-f0ec5101e21b",
+    "kind": "pair",
+    "created": "2026-12-03T21:38:22.582Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "ic8j13piAhQ",
+      "title": "Cruel Summer",
+      "artist": "Taylor Swift",
+      "year": 2019,
+      "seg": {
+        "start": 133,
+        "end": 158
+      }
+    },
+    "b": {
+      "yt": "cii6ruuycQA",
+      "title": "deja vu",
+      "artist": "Olivia Rodrigo",
+      "year": 2021,
+      "seg": {
+        "start": 140,
+        "end": 165
+      }
+    },
+    "dims": [
+      "melody",
+      "production"
+    ],
+    "status": "settled",
+    "region": "intl",
+    "summary": "הגשר של deja vu מול הגשר של Cruel Summer, שהשפיע עליו לדברי רודריגו.",
+    "detail": "רודריגו אמרה שהשיר Cruel Summer של טיילור סוויפט השפיע על deja vu, ומבקרים הצביעו על הגשר. ביולי 2021 נוספו סוויפט, ג'ק אנטונוף וסנט וינסנט לקרדיטים של deja vu בשל אינטרפולציה של Cruel Summer, בלי הליך משפטי.",
+    "outcome": "נוסף קרדיט כתיבה לכותבי Cruel Summer (יולי 2021)",
+    "source": "https://en.wikipedia.org/wiki/Deja_Vu_(Olivia_Rodrigo_song)",
+    "sources": [
+      {
+        "title": "Wikipedia: Deja Vu (Olivia Rodrigo song)",
+        "url": "https://en.wikipedia.org/wiki/Deja_Vu_(Olivia_Rodrigo_song)"
+      },
+      {
+        "title": "Rolling Stone: Olivia Rodrigo adds Taylor Swift, St. Vincent, Jack Antonoff co-writes",
+        "url": "https://www.rollingstone.com/music/music-news/olivia-rodrigo-adds-taylor-swift-st-vincent-jack-antonoff-co-writes-to-deja-vu-1193659/"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "ויקיפדיה נקראה: הגשר הושפע מ־Cruel Summer, והכותבים קיבלו קרדיט ביולי 2021 על האינטרפולציה. השנים מוויקיפדיה (2019 ו־2021). התזמון הוא הערכה של הגשר בשני השירים.",
+    "nick": "סוכן התאמות",
+    "agent": true
+  },
+  {
+    "id": "e42655bb-5256-49bf-8440-086e4989dc9e",
+    "kind": "pair",
+    "created": "2026-12-03T21:38:22.744Z",
+    "state": "pending",
+    "pairId": "",
+    "a": {
+      "yt": "8RJmiMq1pOA",
+      "title": "If I Could Fly",
+      "artist": "Joe Satriani",
+      "year": 2004,
+      "seg": {
+        "start": 30,
+        "end": 55
+      }
+    },
+    "b": {
+      "yt": "dvgZkm1xWPE",
+      "title": "Viva La Vida",
+      "artist": "Coldplay",
+      "year": 2008,
+      "seg": {
+        "start": 55,
+        "end": 80
+      }
+    },
+    "dims": [
+      "melody"
+    ],
+    "status": "settled",
+    "region": "intl",
+    "summary": "המנגינה של Viva la Vida מול If I Could Fly של ג'ו סטריאני, שהגיש תביעה ב־2008.",
+    "detail": "בדצמבר 2008 תבע הגיטריסט ג'ו סטריאני את קולדפליי בטענה ש־Viva la Vida כולל חלקים מהותיים מהשיר שלו If I Could Fly מ־2004. קולדפליי טענו שהדמיון מקרי לחלוטין. בספטמבר 2009 הסתיים התיק בלי משפט, וכל צד נשא בהוצאותיו. התנאים לא פורסמו.",
+    "outcome": "התביעה נסגרה ב־2009 בהסדר שתנאיו לא פורסמו",
+    "source": "https://en.wikipedia.org/wiki/Viva_la_Vida_(song)",
+    "sources": [
+      {
+        "title": "Wikipedia: Viva la Vida (song)",
+        "url": "https://en.wikipedia.org/wiki/Viva_la_Vida_(song)"
+      },
+      {
+        "title": "Billboard: Coldplay, Satriani copyright lawsuit dismissed",
+        "url": "https://www.billboard.com/music/music-news/coldplay-satriani-copyright-lawsuit-dismissed-267388"
+      }
+    ],
+    "confidence": "high",
+    "evidence": "ויקיפדיה (Viva la Vida) נקראה: התביעה, טענת קולדפליי לצירוף מקרים, וסגירת התיק כשכל צד נושא בהוצאותיו. תוצאות החיפוש (Billboard, MTV) מתארות הסדר וסגירה בספטמבר 2009. המקורות לא מציינים קטע מסוים; התזמון הוא הערכה (פזמון ב־Viva la Vida, המלודיה הראשית ב־If I Could Fly).",
     "nick": "סוכן התאמות",
     "agent": true
   }

@@ -3,7 +3,10 @@
 const { S, Compare, esc, fmt, STATUS, DIMS, toast } = window.SF;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-let token = sessionStorage.getItem('sf-admin') || '';
+// קישור כניסה: /admin#t=<קוד>. הקוד נשמר בדפדפן ונמחק מהכתובת מיד
+const fromLink = (location.hash.match(/[#&]t=([a-f0-9]+)/i) || [])[1];
+if (fromLink) { localStorage.setItem('sf-admin', fromLink); history.replaceState(null, '', location.pathname); }
+let token = localStorage.getItem('sf-admin') || sessionStorage.getItem('sf-admin') || '';
 let state = null, cmp = null, tab = 'timing', sel = null;
 // הגשות: קטעים מכווננים והאזנה, לפי מזהה הגשה (נשמר עד רענון העמוד)
 const edits = {}, heard = {};
@@ -22,9 +25,10 @@ async function refresh() {
   draw();
 }
 async function login() {
-  token = $('#tok').value.trim() || token;
-  try { await refresh(); sessionStorage.setItem('sf-admin', token); $('#login').hidden = true; $('#app').hidden = false; }
-  catch (e) { $('#lerr').textContent = e.message; }
+  // מנקים רווחים, מרכאות ותווים שנדבקים בהעתקה מצ'אט או ממסמך
+  token = $('#tok').value.replace(/[^a-f0-9]/gi, '') || token;
+  try { await refresh(); localStorage.setItem('sf-admin', token); $('#login').hidden = true; $('#app').hidden = false; }
+  catch (e) { localStorage.removeItem('sf-admin'); $('#login').hidden = false; $('#lerr').textContent = e.message === 'אין הרשאה' ? 'הקוד לא נכון. בדקו שהעתקתם את כולו (24 תווים).' : e.message; }
 }
 $('#go').onclick = login; $('#tok').onkeydown = e => e.key === 'Enter' && login();
 if (token) { $('#tok').value = token; login(); }
@@ -138,6 +142,49 @@ function listen(s, row) {
   window.SF.setCurrent(cmp);
 }
 
+// עריכת התוכן של זוג: פרטי השירים, תיאורים, סטטוס, מימדים ומקורות
+function contentEditor(p, ed) {
+  const A = S.songs[p.a], B = S.songs[p.b];
+  const songFields = (s, label) => `<fieldset><legend>${label}</legend><div class="btn-row">
+      <label class="field" style="flex:2 1 180px">שם השיר<input class="input" dir="auto" data-song="${s.id}" data-k="title" value="${esc(s.title)}"></label>
+      <label class="field" style="flex:2 1 160px">אמן/ית<input class="input" dir="auto" data-song="${s.id}" data-k="artist" value="${esc(s.artist)}"></label>
+      <label class="field" style="flex:0 1 90px">שנה<input class="input" dir="ltr" inputmode="numeric" maxlength="4" data-song="${s.id}" data-k="year" value="${esc(s.year || '')}"></label>
+    </div></fieldset>`;
+  const box = document.createElement('details');
+  box.className = 'panel'; box.style.marginTop = '12px';
+  box.innerHTML = `<summary><b>עריכת התוכן של הזוג</b></summary>
+    <div class="form" style="margin-top:12px">
+      ${songFields(A, 'המוקדם')}${songFields(B, 'המאוחר')}
+      <label class="field">תיאור קצר (מופיע בכרטיס)<textarea class="input" data-c="summary" maxlength="300">${esc(p.summary)}</textarea></label>
+      <label class="field">מה ידוע על הזוג<textarea class="input" data-c="detail" rows="5" maxlength="2000">${esc(p.detail || '')}</textarea></label>
+      <label class="field">תוצאה / מצב<input class="input" data-c="outcome" maxlength="200" value="${esc(p.outcome || '')}"></label>
+      <div class="btn-row">
+        <label class="field" style="width:auto">סטטוס<select class="input" data-c="status">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${k === p.status ? 'selected' : ''}>${v.label}</option>`).join('')}</select></label>
+        <label class="field" style="width:auto">אזור<select class="input" data-c="region"><option value="il">מהארץ</option><option value="intl" ${p.region === 'intl' ? 'selected' : ''}>מהעולם</option></select></label>
+      </div>
+      <fieldset><legend>מה דומה?</legend><div class="checks">${Object.entries(DIMS).map(([k, v]) => `<label><input type="checkbox" data-cdim value="${k}" ${p.dims.includes(k) ? 'checked' : ''}>${v}</label>`).join('')}</div></fieldset>
+      <label class="field">מקורות (שורה לכל מקור: כותרת | קישור)<textarea class="input" data-c="sources" rows="4" dir="auto">${esc((p.sources || []).map(x => `${x.title} | ${x.url}`).join('\n'))}</textarea></label>
+      <label class="field">עמדת היוצרים (רשות)<textarea class="input" data-c="creatorNote" rows="3" maxlength="1000">${esc(p.creatorNote || '')}</textarea></label>
+      <div><button class="btn primary" type="button" data-csave>שמירת התוכן</button></div>
+    </div>`;
+  ed.appendChild(box);
+  $('[data-csave]', box).onclick = async () => {
+    const v = k => $(`[data-c="${k}"]`, box).value;
+    const sources = v('sources').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+      const i = l.lastIndexOf('|'); return i < 0 ? { title: '', url: l } : { title: l.slice(0, i).trim(), url: l.slice(i + 1).trim() };
+    });
+    try {
+      for (const el of $$('[data-song]', box)) {
+        const s = S.songs[el.dataset.song], k = el.dataset.k;
+        if (String(s[k] ?? '') !== el.value) Object.assign(s, await call('song', { id: s.id, [k]: el.value }));
+      }
+      Object.assign(p, await call('pair', { id: p.id, summary: v('summary'), detail: v('detail'), outcome: v('outcome'), status: v('status'), region: v('region'),
+        dims: $$('[data-cdim]:checked', box).map(c => c.value), sources, creatorNote: v('creatorNote') }));
+      toast('התוכן נשמר'); $('#ed h3').textContent = pairName(p);
+    } catch (e) { toast(e.message); }
+  };
+}
+
 function editor(p) {
   const ed = $('#ed');
   const segs = { a: { ...p.segA }, b: { ...p.segB } };
@@ -152,6 +199,7 @@ function editor(p) {
       <label class="toggles" style="justify-content:flex-start"><label><input type="checkbox" data-hid ${p.hidden ? 'checked' : ''}> מוסתר מהאתר</label></label>
       <div class="btn-row"><button class="btn primary" data-save>שמירה</button><a class="btn" href="/pair/${p.id}" target="_blank">לעמוד הזוג ↗</a></div>
     </div>`;
+  contentEditor(p, ed);
   const show = () => { $('[data-vals]').textContent = `המוקדם ${fmt(segs.a.start)}–${fmt(segs.a.end)} · המאוחר ${fmt(segs.b.start)}–${fmt(segs.b.end)}`; $$('[data-in]').forEach(i => { const [s, w] = i.dataset.in.split('.'); i.value = segs[s][w]; }); };
   cmp = new Compare($('#ecmp'), { songA: S.songs[p.a], songB: S.songs[p.b], segA: segs.a, segB: segs.b, editable: true, onChange: s => { segs.a = s.a; segs.b = s.b; show(); } });
   window.SF.setCurrent(cmp);

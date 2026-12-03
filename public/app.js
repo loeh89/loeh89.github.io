@@ -19,6 +19,7 @@ const ICON = {
   pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>',
   warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 21h22zm1 15h-2v-2h2zm0-4h-2V9h2z"/></svg>',
+  dice: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.5 3A1.5 1.5 0 1 0 9 7.5 1.5 1.5 0 0 0 7.5 6zm9 0A1.5 1.5 0 1 0 18 7.5 1.5 1.5 0 0 0 16.5 6zM12 10.5a1.5 1.5 0 1 0 1.5 1.5 1.5 1.5 0 0 0-1.5-1.5zm-4.5 4.5A1.5 1.5 0 1 0 9 16.5 1.5 1.5 0 0 0 7.5 15zm9 0a1.5 1.5 0 1 0 1.5 1.5 1.5 1.5 0 0 0-1.5-1.5z"/></svg>',
   check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>',
 };
 
@@ -97,22 +98,24 @@ class Compare {
         <div class="deck-head"><span class="deck-label">${this.label(side)}</span><div class="deck-title">${title}</div>${this.cfg.neutral ? '' : `<span class="deck-year">${s.year || ''}</span>`}</div>
         <div class="frame">
           <div class="yt" id="yt-${this.uid}-${side}"></div>
-          ${consented() ? '' : `<div class="consent" style="background-image:url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)">
-            <div><button class="btn primary" data-consent>${ICON.play} טעינת הנגנים</button>
-            <p>ההשמעה מתבצעת בנגן של YouTube (<bdi dir="ltr">youtube-nocookie</bdi>). בלחיצה ייטען תוכן מ־YouTube, שעשוי לשמור עוגיות. <a href="/legal#privacy" data-link style="color:#fff">פרטים</a></p></div></div>`}
+          ${consented() ? '' : `<div class="consent" style="background-image:url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)"></div>`}
+          <button class="cue" data-cue="${side}" type="button">
+            <span class="cue-btn" aria-hidden="true">${ICON.play}</span>
+            <span class="cue-txt"><b data-cuetxt>השמיעו את הקטע הדומה</b><small class="num" dir="ltr" data-cuerange="${side}">${fmt(seg.start)}–${fmt(seg.end)}</small></span>
+          </button>
+          ${consented() ? '' : `<p class="consent-note">בלחיצה ייטען נגן YouTube (<bdi dir="ltr">youtube-nocookie</bdi>), שעשוי לשמור עוגיות. <a href="/legal#privacy" data-link>פרטים</a></p>`}
         </div>
         <div class="tl" role="slider" tabindex="0" aria-label="מיקום בתוך הקטע הדומה, ${this.label(side)}" aria-valuemin="0" aria-valuemax="${Math.round(seg.end - seg.start)}" aria-valuenow="0" data-tl="${side}"><div class="bars" aria-hidden="true">${BARS}</div></div>
+        <div class="songmap" data-map="${side}" hidden title="מיקום הקטע הדומה בתוך השיר כולו"><i></i><b></b></div>
         <div class="tl-meta"><span class="num" dir="ltr" data-cur="${side}">${fmt(seg.start)}</span><span>הקטע הדומה: <span class="num" dir="ltr" data-range="${side}">${fmt(seg.start)}–${fmt(seg.end)}</span></span></div>
-        <div class="deck-actions">
-          <button class="btn ${side}" data-solo="${side}">${ICON.play} רק ${this.label(side)}</button>
-          ${this.cfg.editable ? `<button class="btn ghost" data-mark="${side}:start">סמנו התחלה כאן</button><button class="btn ghost" data-mark="${side}:end">סמנו סוף כאן</button>` : ''}
-        </div>
+        ${this.cfg.editable ? `<div class="deck-actions"><button class="btn ghost" data-mark="${side}:start">סמנו התחלה כאן</button><button class="btn ghost" data-mark="${side}:end">סמנו סוף כאן</button></div>` : ''}
       </section>`;
     };
     this.uid = Math.random().toString(36).slice(2, 8);
     const order = this.cfg.swap ? ['b', 'a'] : ['a', 'b'];
     const mixOK = this.dual && S.flags.crossfade;
-    this.root.innerHTML = `<div class="compare">
+    this.root.innerHTML = `<div class="compare${this.cfg.neutral ? ' neutral' : ''}">
+      ${this.cfg.editable ? '' : `<p class="cmp-hint">${ICON.play}<span>לחצו על אחד הקליפים כדי לשמוע את <b>הקטע הדומה</b>. תוך כדי נגינה אפשר לעבור לשיר השני, והוא ימשיך מאותה נקודה.</span></p>`}
       <div class="decks">${deck(order[0])}${deck(order[1])}</div>
       <div class="console">
         <div class="modes" role="group" aria-label="מצב השוואה">
@@ -121,7 +124,7 @@ class Compare {
           ${mixOK ? '<button data-mode="mix" aria-pressed="false">מיקסר</button>' : ''}
         </div>
         <div class="switch">
-          <button class="bigplay" data-play aria-label="נגינה">${ICON.play}</button>
+          <button class="bigplay" data-play>${ICON.play}<span>השמעה</span></button>
           <div class="ab" role="group" aria-label="מה שומעים עכשיו" data-abgroup>
             <button class="xa" data-to="a" aria-pressed="true">${this.label('a')}</button>
             <button class="xb" data-to="b" aria-pressed="false">${this.label('b')}</button>
@@ -133,20 +136,20 @@ class Compare {
           <span class="lb">${this.label('b')}</span>
         </div>
         <div class="toggles"><label><input type="checkbox" data-loop> לולאה על הקטע</label></div>
-        <p class="kbd">מקלדת: <kbd>רווח</kbd> נגינה/עצירה · <kbd>X</kbd> החלפה · <kbd>1</kbd>/<kbd>2</kbd> בחירה · <kbd>L</kbd> לולאה ${this.dual ? '' : '<br>בכל החלפה השיר הנוכחי נעצר והשני מתחיל מאותה נקודה בקטע.'}</p>
+        <p class="kbd"><span class="kbd-keys">מקלדת: <kbd>רווח</kbd> נגינה/עצירה · <kbd>X</kbd> החלפה · <kbd>1</kbd>/<kbd>2</kbd> בחירה · <kbd>L</kbd> לולאה${this.dual ? '' : '<br>'}</span>${this.dual ? '' : 'בכל החלפה השיר הנוכחי נעצר והשני מתחיל מאותה נקודה בקטע.'}</p>
       </div>
     </div>`;
     this.wire();
+    this.markDecks();
   }
   wire() {
     const r = this.root;
-    $$('[data-consent]', r).forEach(b => b.onclick = () => { store.set('consent', true); $$('.consent').forEach(c => c.remove()); window.dispatchEvent(new Event('sf-consent')); });
-    this._onConsent = () => { $$('.consent', r).forEach(c => c.remove()); this.mount(); };
+    this._onConsent = () => { $$('.consent, .consent-note', r).forEach(c => c.remove()); this.mount(); };
     window.addEventListener('sf-consent', this._onConsent);
     $('[data-play]', r).onclick = () => this.playing ? this.pause() : this.play();
     $$('[data-to]', r).forEach(b => b.onclick = () => this.switchTo(b.dataset.to, true));
     $$('[data-mode]', r).forEach(b => b.onclick = () => this.setMode(b.dataset.mode));
-    $$('[data-solo]', r).forEach(b => b.onclick = () => { this.setMode('ab'); this.active = b.dataset.solo; this.play(true); });
+    $$('[data-cue]', r).forEach(b => b.onclick = () => this.cueClick(b.dataset.cue));
     $('[data-loop]', r).onchange = e => { this.loop = e.target.checked; live(this.loop ? 'לולאה פעילה' : 'לולאה כבויה'); };
     const rng = $('[data-mixer] input', r); if (rng) rng.oninput = e => { this.mix = e.target.value / 100; this.applyVolumes(); };
     $$('[data-mark]', r).forEach(b => b.onclick = () => {
@@ -169,7 +172,24 @@ class Compare {
       };
     });
   }
-  updateRange(side) { const s = this.segs[side]; const el = $(`[data-range="${side}"]`, this.root); if (el) el.textContent = `${fmt(s.start)}–${fmt(s.end)}`; }
+  updateRange(side) { const s = this.segs[side]; $$(`[data-range="${side}"], [data-cuerange="${side}"]`, this.root).forEach(el => el.textContent = `${fmt(s.start)}–${fmt(s.end)}`); this.drawMap(side); this.markDecks(); }
+  // לחיצה על קליפ: אם השיר השני מתנגן, עוברים לזה מאותה נקודה; אחרת משמיעים את הקטע הדומה של השיר הזה
+  cueClick(side) {
+    if (this.playing && this.mode !== 'mix' && this.active !== side) return this.switchTo(side, true);
+    if (this.mode !== 'ab') this.setModeQuiet('ab');
+    this.active = side;
+    $$('[data-to]', this.root).forEach(b => b.setAttribute('aria-pressed', b.dataset.to === side));
+    this.play();
+  }
+  drawMap(side) {
+    const m = $(`[data-map="${side}"]`, this.root), P = this.players[side];
+    const d = P && this.ready[side] && P.getDuration ? P.getDuration() : 0;
+    if (!m || !d) return;
+    const seg = this.segs[side], pct = x => Math.max(0, Math.min(100, x / d * 100));
+    const seg_el = $('i', m); seg_el.style.insetInlineStart = pct(seg.start) + '%'; seg_el.style.width = Math.max(1.5, pct(seg.end) - pct(seg.start)) + '%';
+    m.dataset.dur = d; m.hidden = false;
+    m.setAttribute('aria-label', `הקטע הדומה: ${fmt(seg.start)} עד ${fmt(seg.end)} מתוך ${fmt(d)}`);
+  }
   async mount() {
     if (this.mounted) return; this.mounted = true;
     await loadYT();
@@ -185,6 +205,7 @@ class Compare {
             P.seekTo = (t, a) => { this.hold[side] = true; s0(t, a); };
             P.playVideo = () => { this.hold[side] = false; p0(); };
             this.ready[side] = true;
+            this.drawMap(side);
           },
           onError: e => this.fail(side, e.data),
         },
@@ -193,7 +214,7 @@ class Compare {
     this.tick = setInterval(() => this.loopTick(), 150);
   }
   fail(side, code) {
-    this.failed[side] = true;
+    this.failed[side] = true; this.markDecks();
     const fr = $(`.d${side} .frame`, this.root); if (!fr) return;
     const msg = code === 101 || code === 150 || code === 153 ? 'בעל הזכויות לא מאפשר להטמיע את הסרטון הזה.' : 'הסרטון לא זמין כרגע.';
     fr.insertAdjacentHTML('beforeend', `<div class="unavailable"><div>${msg}<br><a href="https://www.youtube.com/watch?v=${this.songs[side].yt}&t=${Math.floor(this.segs[side].start)}s" target="_blank" rel="noopener">לצפייה ב־YouTube ↗</a></div></div>`);
@@ -264,8 +285,18 @@ class Compare {
       if (off >= this.len(this.active) - 0.3 || off === 0) p.seekTo(this.segs[this.active].start, true);
       p.unMute(); p.setVolume(100); p.playVideo();
     }
+    this.started = true;
     this.markDecks();
     live(`מתנגן: ${this.mode === 'mix' ? 'שני השירים יחד' : this.label(this.active)}`);
+    const tok = this.playTok = (this.playTok || 0) + 1, side = this.active;
+    setTimeout(() => {
+      if (tok !== this.playTok || !this.playing || this.active !== side) return;
+      const P = this.players[side], st = P && P.getPlayerState ? P.getPlayerState() : 1;
+      if (st === 1 || st === 3) return;
+      this.blocked = { ...this.blocked, [side]: true };
+      this.playing = false; this.setPlayBtn(); this.markDecks();
+      toast('הדפדפן עצר את ההשמעה. לחצו על ▶ בתוך הסרטון כדי להתחיל.');
+    }, 3000);
   }
   pause() {
     this.playing = false; this.setPlayBtn();
@@ -295,9 +326,20 @@ class Compare {
     if (announce) live(`עכשיו: ${this.label(side)}`);
   }
   markDecks() {
-    $$('.deck', this.root).forEach(d => d.classList.toggle('on', this.playing && (this.mode === 'mix' || d.dataset.side === this.active)));
+    const on = side => this.playing && (this.mode === 'mix' || side === this.active);
+    $$('.deck', this.root).forEach(d => d.classList.toggle('on', on(d.dataset.side)));
+    $$('[data-cue]', this.root).forEach(c => {
+      const side = c.dataset.cue, sg = this.segs[side];
+      // במצב עריכה צריך גישה לפס של YouTube גם בעצירה, ולכן השכבה מופיעה רק עד ההשמעה הראשונה
+      c.hidden = on(side) || this.failed[side] || !!this.blocked?.[side] || (this.cfg.editable && this.started);
+      const sw = this.playing && this.mode !== 'mix';
+      $('[data-cuetxt]', c).textContent = sw ? "עברו לשיר הזה" : 'השמיעו את הקטע הדומה';
+      c.classList.toggle('sw', sw);
+      const who = this.cfg.neutral ? this.label(side) : `${this.songs[side].title}, ${this.songs[side].artist}`;
+      c.setAttribute('aria-label', `${sw ? 'מעבר אל' : 'השמעת הקטע הדומה של'} ${who}, ${fmt(sg.start)} עד ${fmt(sg.end)}`);
+    });
   }
-  setPlayBtn() { const b = $('[data-play]', this.root); b.innerHTML = this.playing ? ICON.pause : ICON.play; b.setAttribute('aria-label', this.playing ? 'עצירה' : 'נגינה'); }
+  setPlayBtn() { const b = $('[data-play]', this.root); b.innerHTML = this.playing ? `${ICON.pause}<span>עצירה</span>` : `${ICON.play}<span>השמעה</span>`; }
   loopTick() {
     if (!document.body.contains(this.root)) return this.destroy();
     for (const side of ['a', 'b']) {
@@ -306,6 +348,7 @@ class Compare {
       const bars = $$(`[data-tl="${side}"] i`, this.root); const n = Math.round(f * bars.length);
       bars.forEach((el, i) => el.classList.toggle('p', i < n));
       const cur = $(`[data-cur="${side}"]`, this.root); if (cur) cur.textContent = fmt(p.getCurrentTime());
+      const mp = $(`[data-map="${side}"]`, this.root); if (mp && +mp.dataset.dur) $('b', mp).style.insetInlineStart = Math.min(100, p.getCurrentTime() / +mp.dataset.dur * 100) + '%';
       const tl = $(`[data-tl="${side}"]`, this.root); if (tl) tl.setAttribute('aria-valuenow', Math.round(off));
       // מעקב האזנה (לצורך הצבעה)
       const audible = this.playing && p.getPlayerState() === 1 && (this.mode === 'mix' || this.active === side);
@@ -344,6 +387,7 @@ class Compare {
     }
     const driver = this.mode === 'mix' ? (this.len('a') >= this.len('b') ? 'a' : 'b') : act;
     if (this.offset(driver) >= this.len(driver)) {
+      if (this.cfg.editable && !this.loop) return;
       if (this.loop) { this.seekBoth(0, driver); }
       else { this.pause(); this.seekBoth(0, driver); }
       return;
@@ -415,12 +459,14 @@ function pageHome() {
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>מוזיאון של השפעות במוזיקה</span>
       <h1>שמעתם את זה <span class="hb">פעם</span>,<br>או <span class="ha">פעמיים</span>?</h1>
       <p class="lead">משווים את הקטע הדומה בשני שירים, בלחיצה אחת, ומחליטים לבד. בלי כותרות מפוצצות ובלי האשמות: רק אוזניים, מקורות והקשר.</p>
+      <div class="btn-row"><a class="btn primary" href="/random" data-link>${ICON.dice} הפתיעו אותי</a><a class="btn" href="/explore" data-link>לכל ${pairs.length} הזוגות</a></div>
     </section>
     ${feat ? `<section aria-labelledby="feat-h">
       <div class="section-head"><h2 id="feat-h">זוג נבחר: <span dir="auto">${esc(S.songs[feat.b].title)}</span> מול <span dir="auto">${esc(S.songs[feat.a].title)}</span></h2><a class="btn ghost" href="/pair/${feat.id}" data-link>לעמוד הזוג ←</a></div>
       <div id="featCompare"></div>
       <ol class="steps" aria-label="איך זה עובד" style="margin-top:14px"><li>מנגנים את הקטע הדומה</li><li>מחליפים בין שני השירים באותה נקודה בדיוק</li><li>מצביעים כמה זה נשמע לכם דומה</li></ol>
     </section>` : ''}
+    ${pairs.length > 6 ? `<section aria-labelledby="new-h"><div class="section-head"><h2 id="new-h">נוספו לאחרונה</h2></div><div class="grid">${pairs.slice(-3).reverse().map(card).join('')}</div></section>` : ''}
     <section aria-labelledby="il-h"><div class="section-head"><h2 id="il-h">מהארץ</h2><a class="btn ghost" href="/explore?r=il" data-link>הכול ←</a></div><div class="grid">${il.slice(0, 6).map(card).join('')}</div></section>
     <section aria-labelledby="w-h"><div class="section-head"><h2 id="w-h">מהעולם: מבתי המשפט ועד הסמפלים</h2><a class="btn ghost" href="/explore?r=intl" data-link>הכול ←</a></div><div class="grid">${intl.slice(0, 6).map(card).join('')}</div></section>
     ${S.flags.submissions ? `<section class="panel" style="margin-top:40px;text-align:center"><h2>שמעתם משהו מוכר?</h2><p class="muted">שתפו זוג שירים, סמנו את הקטע הדומה, ואחרי בדיקה הוא יעלה לאתר.</p><a class="btn primary" href="/submit" data-link>שתפו זוג</a></section>` : ''}`;
@@ -436,30 +482,52 @@ function mountCompare(el, p, extra = {}) {
 function pageExplore() {
   setTitle('כל הזוגות');
   const q = new URLSearchParams(location.search);
-  const st = { r: q.get('r') || 'all', s: q.get('s') || 'all', text: '' };
+  const st = { r: q.get('r') || 'all', s: q.get('s') || 'all', d: q.get('d') || 'all', sort: q.get('sort') || 'default', text: q.get('q') || '' };
+  const pairs = S.data.pairs;
+  const usedDims = Object.entries(DIMS).filter(([k]) => pairs.some(p => p.dims.includes(k)));
+  const chips = (key, label, items) => `<div class="filters" role="group" aria-label="${label}">${items.map(([v, l]) => `<button class="chip" data-f="${key}" data-v="${v}" aria-pressed="${st[key] === v}">${l}</button>`).join('')}</div>`;
   main().innerHTML = `
-    <section class="pair-head"><h1>כל הזוגות</h1><p class="muted">${S.data.pairs.length} זוגות. כל זוג מסומן לפי מה שידוע עליו: עיבוד, דגימה, פסק דין, הסדר או אזכור בתקשורת.</p></section>
-    <div class="filters" role="group" aria-label="סינון לפי מקור">
-      ${[['all', 'הכול'], ['il', 'מהארץ'], ['intl', 'מהעולם']].map(([v, l]) => `<button class="chip" data-r="${v}" aria-pressed="${st.r === v}">${l}</button>`).join('')}
-    </div>
-    <div class="filters" role="group" aria-label="סינון לפי סטטוס">
-      <button class="chip" data-s="all" aria-pressed="${st.s === 'all'}">כל הסטטוסים</button>
-      ${Object.entries(STATUS).filter(([k]) => S.data.pairs.some(p => p.status === k)).map(([k, v]) => `<button class="chip" data-s="${k}" aria-pressed="${st.s === k}">${v.label}</button>`).join('')}
+    <section class="pair-head"><h1>כל הזוגות</h1><p class="muted">${pairs.length} זוגות. כל זוג מסומן לפי מה שידוע עליו: עיבוד, דגימה, פסק דין, הסדר או אזכור בתקשורת.</p></section>
+    <div class="explore-bar">
       <label class="sr" for="q">חיפוש שיר או אמן</label>
-      <input id="q" class="search" type="search" placeholder="חיפוש שיר או אמן…">
+      <input id="q" class="search" type="search" placeholder="חיפוש שיר או אמן…" value="${esc(st.text)}">
+      <label class="sr" for="sort">מיון</label>
+      <select id="sort" class="input sort">
+        <option value="default">מיון: מומלץ</option><option value="new">השיר המאוחר: מהחדש לישן</option><option value="old">השיר המוקדם: מהישן לחדש</option><option value="gap">הפער הגדול ביותר בשנים</option><option value="az">לפי שם השיר</option>
+      </select>
     </div>
-    <p class="sr" aria-live="polite" id="count"></p>
+    ${chips('r', 'סינון לפי מקור', [['all', 'הכול'], ['il', 'מהארץ'], ['intl', 'מהעולם']])}
+    ${chips('s', 'סינון לפי סטטוס', [['all', 'כל הסטטוסים'], ...Object.entries(STATUS).filter(([k]) => pairs.some(p => p.status === k)).map(([k, v]) => [k, v.label])])}
+    ${chips('d', 'סינון לפי מה דומה', [['all', 'כל סוגי הדמיון'], ...usedDims])}
+    <p class="muted" aria-live="polite" id="count" style="margin:0 0 12px"></p>
     <div class="grid" id="list"></div>`;
-  const draw = () => {
-    const t = st.text.trim().toLowerCase();
-    const list = S.data.pairs.filter(p => (st.r === 'all' || p.region === st.r) && (st.s === 'all' || p.status === st.s) &&
-      (!t || [S.songs[p.a], S.songs[p.b]].some(s => (s.title + ' ' + s.artist).toLowerCase().includes(t))));
-    $('#list').innerHTML = list.length ? list.map(card).join('') : '<div class="empty">לא נמצאו זוגות. נסו סינון אחר.</div>';
-    $('#count').textContent = `${list.length} תוצאות`;
+  $('#sort').value = st.sort;
+  const norm = x => (x || '').toLowerCase().normalize('NFKD').replace(/[֑-ׇ]/g, '').replace(/[^\p{L}\p{N} ]/gu, '');
+  const sorters = {
+    default: () => 0,
+    new: (x, y) => (S.songs[y.b].year || 0) - (S.songs[x.b].year || 0),
+    old: (x, y) => (S.songs[x.a].year || 9999) - (S.songs[y.a].year || 9999),
+    gap: (x, y) => ((S.songs[y.b].year || 0) - (S.songs[y.a].year || 0)) - ((S.songs[x.b].year || 0) - (S.songs[x.a].year || 0)),
+    az: (x, y) => S.songs[x.b].title.localeCompare(S.songs[y.b].title, 'he'),
   };
-  $$('[data-r]').forEach(b => b.onclick = () => { st.r = b.dataset.r; $$('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
-  $$('[data-s]').forEach(b => b.onclick = () => { st.s = b.dataset.s; $$('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  const sync = () => {
+    const u = new URLSearchParams();
+    for (const k of ['r', 's', 'd']) if (st[k] !== 'all') u.set(k, st[k]);
+    if (st.sort !== 'default') u.set('sort', st.sort);
+    if (st.text.trim()) u.set('q', st.text.trim());
+    history.replaceState({}, '', '/explore' + (u.toString() ? '?' + u : ''));
+  };
+  const draw = () => {
+    const t = norm(st.text.trim());
+    const list = pairs.filter(p => (st.r === 'all' || p.region === st.r) && (st.s === 'all' || p.status === st.s) && (st.d === 'all' || p.dims.includes(st.d)) &&
+      (!t || [S.songs[p.a], S.songs[p.b]].some(s => norm(s.title + ' ' + s.artist).includes(t)))).sort(sorters[st.sort] || sorters.default);
+    $('#list').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">לא נמצאו זוגות. נסו סינון אחר${S.flags.submissions ? ', או <a href="/submit" data-link>שתפו זוג חדש</a>' : ''}.</div>`;
+    $('#count').textContent = list.length === pairs.length ? `מוצגים כל ${pairs.length} הזוגות` : `${list.length} מתוך ${pairs.length} זוגות`;
+    sync();
+  };
+  $$('[data-f]').forEach(b => b.onclick = () => { st[b.dataset.f] = b.dataset.v; $$(`[data-f="${b.dataset.f}"]`).forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
   $('#q').oninput = e => { st.text = e.target.value; draw(); };
+  $('#sort').onchange = e => { st.sort = e.target.value; draw(); };
   draw();
 }
 
@@ -468,7 +536,13 @@ function pagePair(id) {
   if (!p) return pageNotFound();
   const A = S.songs[p.a], B = S.songs[p.b];
   setTitle(`${B.title} מול ${A.title}`);
+  store.set('seen', [...new Set([...store.get('seen', []), p.id])].slice(-200));
   const related = S.data.pairs.filter(x => x.id !== p.id && [x.a, x.b].some(s => s === p.a || s === p.b));
+  // המלצות: קודם זוגות עם אותם שירים, אחר כך לפי מימדים משותפים ואותו אזור
+  const score = x => x.dims.filter(d => p.dims.includes(d)).length * 2 + (x.region === p.region ? 1 : 0) + (x.status === p.status ? 1 : 0);
+  const more = S.data.pairs.filter(x => x.id !== p.id && !related.includes(x)).sort((x, y) => score(y) - score(x)).slice(0, Math.max(0, 3 - related.length));
+  const list = S.data.pairs, i = list.indexOf(p);
+  const prev = list[(i - 1 + list.length) % list.length], next = list[(i + 1) % list.length];
   main().innerHTML = `
     <section class="pair-head">
       <div class="tags">${statusBadge(p)} ${timingBadge(p)} ${p.dims.map(d => `<span class="tag">${esc(DIMS[d] || d)}</span>`).join('')}</div>
@@ -476,6 +550,11 @@ function pagePair(id) {
       <p class="lead muted" style="margin:0">${esc(p.summary)}</p>
     </section>
     <div id="cmp"></div>
+    <nav class="pair-nav" aria-label="מעבר בין זוגות">
+      <a class="btn ghost" href="/pair/${prev.id}" data-link rel="prev">→ הקודם</a>
+      <a class="btn ghost" href="/random" data-link>${ICON.dice} זוג אקראי</a>
+      <a class="btn ghost" href="/pair/${next.id}" data-link rel="next">הבא ←</a>
+    </nav>
     ${p.timing !== 'verified' ? `<p class="est-note" style="margin-top:12px">${ICON.warn}<span>נקודות הקטע בזוג הזה <b>הוערכו</b> ועדיין לא אומתו בהאזנה. אם הקטע לא מדויק, אפשר <button class="btn ghost" style="min-height:0;padding:2px 10px" data-fix>להציע תזמון מדויק</button>.</span></p>` : ''}
     <div class="cols">
       <div>
@@ -493,6 +572,7 @@ function pagePair(id) {
           <p class="disclaimer">"המוקדם" ו"המאוחר" מציינים רק את סדר היציאה, ולא קובעים מי הושפע ממי. דמיון בין שירים אינו בהכרח העתקה. התוכן כאן מתאר את מה שפורסם ואת מה שאפשר לשמוע, ואינו קובע שמישהו העתיק. יוצרים מוזמנים <a href="#" data-report="creator">להוסיף את עמדתם</a>.</p>
         </section>
         ${related.length ? `<section style="margin-top:24px"><h2>עוד עם אותם שירים</h2><div class="grid">${related.map(card).join('')}</div></section>` : ''}
+        ${more.length ? `<section style="margin-top:24px"><h2>אולי יעניין אתכם גם</h2><div class="grid">${more.map(card).join('')}</div></section>` : ''}
       </div>
       <aside>
         ${S.flags.publicScore ? `<section class="panel vote" aria-labelledby="vote-h">
@@ -619,7 +699,8 @@ function pageSubmit() {
         ${['a', 'b'].map(s => `<div class="field"><label for="u${s}">${s === 'a' ? 'קישור לשיר המוקדם (שיצא קודם)' : 'קישור לשיר המאוחר'}</label>
           <input id="u${s}" class="input" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" dir="ltr">
           <span class="hint" data-info="${s}"></span>
-          <div class="field" style="grid-template-columns:1fr 110px;display:grid;gap:8px"><input class="input" data-artist="${s}" placeholder="אמן/ית" aria-label="שם האמן"><input class="input" data-year="${s}" inputmode="numeric" placeholder="שנה" aria-label="שנת יציאה"></div></div>`).join('')}
+          <div class="meta-row"><input class="input" data-title="${s}" placeholder="שם השיר" aria-label="שם השיר, ${s === 'a' ? 'המוקדם' : 'המאוחר'}" dir="auto"><input class="input" data-artist="${s}" placeholder="אמן/ית" aria-label="שם האמן, ${s === 'a' ? 'המוקדם' : 'המאוחר'}" dir="auto"><input class="input" data-year="${s}" inputmode="numeric" maxlength="4" placeholder="שנה" aria-label="שנת יציאה, ${s === 'a' ? 'המוקדם' : 'המאוחר'}" dir="ltr"></div>
+          <span class="hint" data-yhint="${s}"></span></div>`).join('')}
       </div>
       <div id="subCmp"></div>
       <p class="num" data-segs></p>
@@ -637,16 +718,33 @@ function pageSubmit() {
   const tryMount = () => {
     if (!st.a || !st.b) return;
     const fake = { a: 'x-a', b: 'x-b', segA: st.segA, segB: st.segB };
-    S.songs['x-a'] = { title: st.a.title, artist: st.a.author, yt: st.a.id, year: $('[data-year="a"]').value };
-    S.songs['x-b'] = { title: st.b.title, artist: st.b.author, yt: st.b.id, year: $('[data-year="b"]').value };
+    const song = s => ({ title: $(`[data-title="${s}"]`).value || st[s].title, artist: $(`[data-artist="${s}"]`).value, yt: st[s].id, year: $(`[data-year="${s}"]`).value });
+    S.songs['x-a'] = song('a'); S.songs['x-b'] = song('b');
     mountCompare($('#subCmp'), fake, { editable: true, onChange: s => { st.segA = s.a; st.segB = s.b; showSegs(); } });
     showSegs();
     $('#subCmp').insertAdjacentHTML('afterbegin', '<p class="muted">נגנו כל שיר, ולחצו "סמנו התחלה כאן" ו"סמנו סוף כאן" ברגעים הדומים.</p>');
   };
   ['a', 'b'].forEach(s => $('#u' + s).onchange = async e => {
     const info = $(`[data-info="${s}"]`); info.textContent = 'בודקים…';
-    try { const j = await api('/api/oembed?url=' + encodeURIComponent(e.target.value)); st[s] = j; info.innerHTML = `✓ <span dir="auto">${esc(j.title)}</span> · ${esc(j.author)}`; if (!$(`[data-artist="${s}"]`).value) $(`[data-artist="${s}"]`).value = j.author.replace(/VEVO$| - Topic$/,''); tryMount(); }
+    try {
+      const j = await api('/api/oembed?url=' + encodeURIComponent(e.target.value)); st[s] = j;
+      const m = j.meta || {};
+      info.innerHTML = `✓ נמצא ב־YouTube: <span dir="auto">${esc(j.title)}</span>. מילאנו את הפרטים, ואפשר לתקן אותם.`;
+      // ממלאים רק שדות ריקים או כאלה שמולאו אוטומטית קודם, כדי לא לדרוס תיקון של המשתמש
+      const fill = (k, v) => { const el = $(`[data-${k}="${s}"]`); if (v && (!el.value || el.dataset.auto === '1')) { el.value = v; el.dataset.auto = '1'; } };
+      fill('title', m.title || j.title); fill('artist', m.artist || j.author); fill('year', m.year ? String(m.year) : '');
+      $(`[data-yhint="${s}"]`).textContent = { youtube: 'השנה לפי פרטי השיר ב־YouTube.', catalog: 'השנה לפי מאגר מוזיקה. כדאי לוודא.', upload: 'השנה לפי תאריך ההעלאה ל־YouTube, ולא בהכרח שנת היציאה. כדאי לבדוק.' }[m.yearSource] || 'לא מצאנו את שנת היציאה. אפשר להוסיף אותה ידנית.';
+      tryMount();
+    }
     catch (err) { st[s] = null; info.innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+  });
+  // תיקון ידני: מפסיקים למלא אוטומטית את השדה, ומעדכנים את הכותרת בנגן
+  $$('#sf [data-title],#sf [data-artist],#sf [data-year]').forEach(el => el.oninput = () => {
+    el.dataset.auto = '0';
+    const s = el.dataset.title || el.dataset.artist || el.dataset.year, song = S.songs['x-' + s];
+    if (!song) return;
+    song.title = $(`[data-title="${s}"]`).value; song.artist = $(`[data-artist="${s}"]`).value; song.year = $(`[data-year="${s}"]`).value;
+    const d = $(`#subCmp .deck.d${s}`); if (d) { $('.deck-title b', d).textContent = song.title; $('.deck-title small', d).textContent = song.artist; $('.deck-year', d).textContent = song.year; }
   });
   $('#sf').onsubmit = async e => {
     e.preventDefault();
@@ -654,8 +752,8 @@ function pageSubmit() {
     if (!st.a || !st.b) { msg.innerHTML = '<span class="err">צריך שני קישורי YouTube תקינים</span>'; return; }
     const payload = {
       website: e.target.website.value,
-      a: { yt: st.a.id, title: st.a.title, artist: $('[data-artist="a"]').value, year: $('[data-year="a"]').value, seg: st.segA },
-      b: { yt: st.b.id, title: st.b.title, artist: $('[data-artist="b"]').value, year: $('[data-year="b"]').value, seg: st.segB },
+      a: { yt: st.a.id, title: $('[data-title="a"]').value || st.a.title, artist: $('[data-artist="a"]').value, year: $('[data-year="a"]').value, seg: st.segA },
+      b: { yt: st.b.id, title: $('[data-title="b"]').value || st.b.title, artist: $('[data-artist="b"]').value, year: $('[data-year="b"]').value, seg: st.segB },
       dims: $$('#sf .checks input[type=checkbox][value]:checked').map(i => i.value),
       status: $('#sst').value, summary: $('#ssum').value, source: $('#ssrc').value, nick: $('#snick').value, agree: $('#sagree').checked,
     };
@@ -665,38 +763,73 @@ function pageSubmit() {
 }
 
 // ---------- משחק: מה יצא קודם? ----------
+// סבב של עד 10 זוגות בלי חזרות. ההתקדמות נשמרת בדפדפן, כך שרענון לא מאפס את הסבב.
+const ROUND = 10;
+function newRound() {
+  const pool = S.data.pairs.filter(p => S.songs[p.a].year && S.songs[p.b].year && S.songs[p.a].year !== S.songs[p.b].year).map(p => p.id);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const r = { ids: pool.slice(0, ROUND), i: 0, ok: 0, answers: [] };
+  store.set('round', r); return r;
+}
 function pageGame() {
   setTitle('משחק: מה יצא קודם?');
   if (!S.flags.game) return pageNotFound();
-  const score = store.get('game', { ok: 0, total: 0, streak: 0 });
-  const pool = S.data.pairs.filter(p => S.songs[p.a].year && S.songs[p.b].year && S.songs[p.a].year !== S.songs[p.b].year);
-  const p = pool[Math.floor(Math.random() * pool.length)];
+  let r = store.get('round', null);
+  if (!r || !r.ids?.length || r.ids.some(id => !S.data.pairs.find(p => p.id === id))) r = newRound();
+  if (!r.ids.length) { main().innerHTML = '<div class="empty" style="margin-top:40px">אין עדיין מספיק זוגות למשחק.</div>'; return; }
+  const best = store.get('gameBest', null);
+  if (r.i >= r.ids.length) return gameSummary(r, best);
+  const p = S.data.pairs.find(x => x.id === r.ids[r.i]);
   const swap = Math.random() < 0.5;
   main().innerHTML = `
-    <section class="pair-head"><h1>מה יצא קודם?</h1><p class="muted">שני שירים דומים, בלי שמות על המסך. הקשיבו ונחשו איזה מהם יצא קודם. (הנגן עצמו של YouTube, ולפעמים הוא מסגיר את התשובה. נסו לא להציץ 😉)</p>
-    <div class="game-score"><span>נכונות: ${score.ok}/${score.total}</span><span>רצף: ${score.streak}</span></div></section>
+    <section class="pair-head"><h1>מה יצא קודם?</h1><p class="muted">שני שירים דומים, בלי שמות על המסך. הקשיבו ונחשו איזה מהם יצא קודם. (הנגן הוא של YouTube, ולפעמים הוא מסגיר את התשובה. נסו לא להציץ 😉)</p>
+    <div class="game-score"><span>זוג ${r.i + 1} מתוך ${r.ids.length}</span><span>נכונות: ${r.ok}</span>${best ? `<span>השיא שלכם: ${best.ok}/${best.of}</span>` : ''}</div>
+    <div class="dist-bar" style="margin-top:10px" role="progressbar" aria-label="התקדמות בסבב" aria-valuemin="0" aria-valuemax="${r.ids.length}" aria-valuenow="${r.i}"><i style="width:${r.i / r.ids.length * 100}%"></i></div></section>
     <div id="gCmp"></div>
     <div class="panel" style="margin-top:16px;display:grid;gap:12px">
       <div class="choice"><button class="btn a" data-g="1">שיר 1 יצא קודם</button><button class="btn b" data-g="2">שיר 2 יצא קודם</button></div>
       <p class="reveal" data-rev aria-live="polite"></p>
-      <div class="btn-row" data-next hidden><button class="btn primary" data-again>זוג הבא</button><a class="btn" href="/pair/${p.id}" data-link>לעמוד הזוג</a></div>
-    </div>`;
-  // בעיני המשחק: "שיר 1" הוא צד a בנגן. אם swap, מחליפים את הסדר בנתונים עצמם
+      <div class="btn-row" data-next hidden><button class="btn primary" data-again>${r.i + 1 < r.ids.length ? 'לזוג הבא' : 'לסיכום הסבב'}</button><a class="btn" href="/pair/${p.id}" data-link>לעמוד הזוג</a></div>
+    </div>
+    <p style="text-align:center;margin-top:14px"><button class="btn ghost" data-restart>התחלת סבב חדש</button></p>`;
   const first = swap ? { a: p.b, b: p.a, segA: p.segB, segB: p.segA } : p;
   current && current.destroy();
   current = new Compare($('#gCmp'), { songA: S.songs[first.a], songB: S.songs[first.b], segA: first.segA, segB: first.segB, neutral: true });
-  $$('.deck.da').forEach(d => { d.style.setProperty('--c', 'var(--ink2)'); });
-  $$('.deck.db').forEach(d => { d.style.setProperty('--c', 'var(--ink2)'); });
+  $$('.deck.da,.deck.db').forEach(d => d.style.setProperty('--c', 'var(--ink2)'));
   $$('[data-g]').forEach(b => b.onclick = () => {
     const y1 = S.songs[first.a].year, y2 = S.songs[first.b].year;
     const right = (b.dataset.g === '1') === (y1 < y2);
-    score.total++; if (right) { score.ok++; score.streak++; } else score.streak = 0; store.set('game', score);
+    r.i++; if (right) r.ok++; r.answers.push({ id: p.id, right }); store.set('round', r);
     const s1 = S.songs[first.a], s2 = S.songs[first.b];
     $('[data-rev]').className = 'reveal ' + (right ? 'good' : 'bad');
-    $('[data-rev]').innerHTML = `${right ? 'נכון!' : 'לא הפעם.'} שיר 1: <b dir="auto">${esc(s1.title)}</b> (${y1}) · שיר 2: <b dir="auto">${esc(s2.title)}</b> (${y2})`;
-    $$('[data-g]').forEach(x => x.disabled = true); $('[data-next]').hidden = false;
+    $('[data-rev]').innerHTML = `${right ? 'נכון!' : 'לא הפעם.'} שיר 1: <b dir="auto">${esc(s1.title)}</b>, <span dir="auto">${esc(s1.artist)}</span> (${y1}) · שיר 2: <b dir="auto">${esc(s2.title)}</b>, <span dir="auto">${esc(s2.artist)}</span> (${y2})`;
+    $$('[data-g]').forEach(x => x.disabled = true); $('[data-next]').hidden = false; $('[data-again]').focus();
   });
-  $('[data-again]').onclick = () => pageGame();
+  $('[data-again]').onclick = () => { pageGame(); window.scrollTo(0, 0); };
+  $('[data-restart]').onclick = () => { newRound(); pageGame(); };
+}
+function gameSummary(r, best) {
+  const of = r.ids.length;
+  const isBest = !best || r.ok / of > best.ok / best.of;
+  if (isBest) store.set('gameBest', { ok: r.ok, of });
+  const verdict = r.ok === of ? 'מושלם! אוזן של היסטוריון מוזיקה.' : r.ok >= of * 0.7 ? 'מרשים. אתם שומעים מי בא קודם.' : r.ok >= of * 0.4 ? 'לא רע בכלל. חלק מהזוגות ממש מבלבלים.' : 'קשה, נכון? הדמיון עושה את שלו.';
+  const text = `שיחקתי ב"מה יצא קודם?" וצדקתי ב־${r.ok} מתוך ${of} זוגות של שירים דומים. נסו לנצח אותי:`;
+  main().innerHTML = `
+    <section class="panel game-end" style="margin-top:32px;text-align:center;display:grid;gap:14px;justify-items:center">
+      <h1 style="margin:0">${r.ok} מתוך ${of}</h1>
+      <p class="lead" style="margin:0">${verdict}${isBest && best ? ' זה גם שיא חדש!' : ''}</p>
+      <div class="btn-row" style="justify-content:center">
+        <button class="btn primary" data-share>${ICON.share} שיתוף התוצאה</button>
+        <button class="btn" data-restart>סבב חדש</button>
+      </div>
+    </section>
+    <section style="margin-top:24px"><h2>הזוגות בסבב</h2><ul class="round-list">${r.answers.map(a => { const p = S.data.pairs.find(x => x.id === a.id); return p ? `<li class="${a.right ? 'good' : 'bad'}"><span aria-hidden="true">${a.right ? '✓' : '✗'}</span><span class="sr">${a.right ? 'נכון' : 'לא נכון'}: </span><a href="/pair/${p.id}" data-link><span dir="auto">${esc(S.songs[p.b].title)}</span> מול <span dir="auto">${esc(S.songs[p.a].title)}</span></a></li>` : ''; }).join('')}</ul></section>`;
+  $('[data-restart]').onclick = () => { newRound(); pageGame(); };
+  $('[data-share]').onclick = async () => {
+    const url = location.origin + '/game';
+    if (navigator.share) { try { await navigator.share({ title: 'מה יצא קודם?', text, url }); } catch {} }
+    else { navigator.clipboard?.writeText(`${text} ${url}`); toast('התוצאה הועתקה, אפשר להדביק'); }
+  };
 }
 
 // ---------- עמודי תוכן ----------
@@ -761,6 +894,12 @@ function route() {
   if (p === '/') pageHome();
   else if (p === '/explore') pageExplore();
   else if ((m = p.match(/^\/pair\/([\w-]+)$/))) pagePair(m[1]);
+  else if (p === '/random') {
+    const seen = store.get('seen', []);
+    const pool = S.data.pairs.filter(x => !seen.includes(x.id));
+    const pick = (pool.length ? pool : S.data.pairs)[Math.floor(Math.random() * (pool.length || S.data.pairs.length))];
+    history.replaceState({}, '', '/pair/' + pick.id); return route();
+  }
   else if (p === '/submit') pageSubmit();
   else if (p === '/game') pageGame();
   else if (p === '/about') pageAbout();
@@ -789,6 +928,9 @@ if (themeBtn) themeBtn.onclick = () => {
 
 // ---------- חשיפה לעמוד הניהול ----------
 window.SF = { S, api, Compare, load, esc, fmt, STATUS, DIMS, store, toast, setCurrent: c => current = c, getCurrent: () => current };
+
+// אפליקציה: רישום service worker (רק בדפדפן שתומך, ולא בעמוד הניהול)
+if ('serviceWorker' in navigator && document.body.dataset.page !== 'admin') addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
 
 if (document.body.dataset.page !== 'admin') {
   main().innerHTML = '<p class="loading">טוען…</p>';

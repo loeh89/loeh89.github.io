@@ -28,7 +28,51 @@ function limited(req, key, max, windowMs) {
   arr.push(now); hits.set(k, arr);
   return arr.length > max;
 }
+// בדיקה בלי רישום, ורישום נפרד: כך נספרות רק פעולות שהצליחו (הגשה שנדחתה בבדיקה לא נספרת)
+function over(req, key, max, windowMs) {
+  const k = key + '|' + (req.socket.remoteAddress || ''), now = Date.now();
+  const arr = (hits.get(k) || []).filter(t => now - t < windowMs); hits.set(k, arr);
+  return arr.length >= max;
+}
+function record(req, key) { const k = key + '|' + (req.socket.remoteAddress || ''); hits.set(k, [...(hits.get(k) || []), Date.now()]); }
 setInterval(() => hits.clear(), 60 * 60 * 1000).unref();
+
+// ---------- פרטי שיר מתוך YouTube ----------
+const JUNK = /[\(\[][^\)\]]*(official|video|audio|lyric|clip|\bhd\b|4k|remaster|visuali[sz]er|prod\.?\s|produced|קליפ|רשמי|מילים|eurovision)[^\)\]]*[\)\]]/gi;
+const normName = x => (x || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+function guessMeta(rawTitle, author) {
+  const topic = / - Topic$/.test(author || '');
+  const channel = (author || '').replace(/ - Topic$/, '').replace(/VEVO$/i, '').replace(/\s*official\s*$/i, '').trim();
+  let t = (rawTitle || '').replace(JUNK, ' ').split(/\s+\|\s+/)[0]
+    .replace(/\s*[-–—]?\s*(official\s+)?(music\s+)?(video|audio|clip)\s*(clip)?\s*$/i, '').replace(/\s{2,}/g, ' ').trim();
+  if (topic) return { title: t, artist: channel };
+  const parts = t.split(/\s+[-–—]\s+/).map(x => x.trim()).filter(Boolean)
+    .filter(x => !/^(official|music video|lyrics?|eurovision|israel|ישראל|קליפ רשמי)/i.test(x));
+  if (parts.length >= 2) {
+    // אם החלק השני הוא שם הערוץ, הסדר הפוך ("שיר - אמן")
+    if (channel && normName(parts[1]).includes(normName(channel)) && !normName(parts[0]).includes(normName(channel))) return { title: parts[0], artist: parts[1] };
+    return { artist: parts[0], title: parts[1] };
+  }
+  return { title: t, artist: channel };
+}
+async function guessYear(id, artist, title) {
+  let upload = null;
+  try {
+    const h = await (await fetch('https://www.youtube.com/watch?v=' + id, { headers: { 'Accept-Language': 'en-US,en;q=0.8' }, signal: AbortSignal.timeout(6000) })).text();
+    const rel = h.match(/Released on: (\d{4})/); if (rel) return { year: +rel[1], yearSource: 'youtube' };
+    const up = h.match(/"(?:publishDate|uploadDate)":"(\d{4})/); if (up) upload = +up[1];
+  } catch {}
+  try {
+    const j = await (await fetch('https://itunes.apple.com/search?entity=song&limit=25&term=' + encodeURIComponent(`${artist} ${title.replace(/\s*[\(\[].*?[\)\]]/g, '').replace(/\s+(ft\.?|feat\.?|featuring)\s.*$/i, '')}`), { signal: AbortSignal.timeout(6000) })).json();
+    const nt = normName(title.replace(/\s*[\(\[].*?[\)\]]/g, '').replace(/\s+(ft\.?|feat\.?|featuring)\s.*$/i, ''));
+    const ys = (j.results || []).filter(x => { const n = normName(x.trackName); return nt && n && (n.startsWith(nt) || nt.startsWith(n)); })
+      .map(x => parseInt(x.releaseDate)).filter(Boolean).sort((a, b) => a - b);
+    // השנה המוקדמת ביותר שמופיעה לפחות פעמיים (מסנן תאריכים חריגים), ואם אין, המוקדמת ביותר
+    const y = ys.find((v, i) => ys.indexOf(v) !== ys.lastIndexOf(v)) || ys[0];
+    if (y && (!upload || y <= upload)) return { year: y, yearSource: 'catalog' };
+  } catch {}
+  return upload ? { year: upload, yearSource: 'upload' } : { year: null, yearSource: null };
+}
 
 // ---------- עזרים ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
@@ -57,11 +101,13 @@ function publicData() {
 }
 
 // ---------- עמוד עם תגיות OG לשיתוף ----------
-function page(res, pairId) {
+// כתובת הבסיס לקישורים קנוניים ול־sitemap: משתנה סביבה בפריסה, אחרת לפי הבקשה
+const baseUrl = req => process.env.SITE_URL || `http://${req.headers.host || 'localhost:' + PORT}`;
+function page(res, pairId, req, route) {
   let html = fs.readFileSync(path.join(PUB, 'index.html'), 'utf8');
   let title = 'נשמע מוכר — שירים דומים, תשמעו בעצמכם';
   let desc = 'משווים את הקטע הדומה בשיר מול המקור, בלחיצה אחת. מוזיאון של השפעות במוזיקה.';
-  let img = '';
+  let img = '', ld = null;
   if (pairId) {
     const { songs, pairs } = publicData();
     const p = pairs.find(x => x.id === pairId);
@@ -70,18 +116,24 @@ function page(res, pairId) {
       title = `${B.title} מול ${A.title} — נשמע מוכר?`;
       desc = p.summary;
       img = `https://i.ytimg.com/vi/${B.yt}/hqdefault.jpg`;
+      // נתונים מובנים למנועי חיפוש: שני השירים כיצירות מוזיקליות
+      const rec = s => ({ '@type': 'MusicRecording', name: s.title, byArtist: { '@type': 'MusicGroup', name: s.artist }, ...(s.year ? { datePublished: String(s.year) } : {}), url: `https://www.youtube.com/watch?v=${s.yt}` });
+      ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, about: [rec(A), rec(B)] };
     }
   }
+  const canon = baseUrl(req) + (route === '/' ? '/' : route.replace(/\/+$/, ''));
   const og = `<title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
-${img ? `<meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image">` : ''}`;
-  html = html.replace(/<!--OG-->[\s\S]*?<!--\/OG-->/, og);
+${img ? `<meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image">` : ''}
+<link rel="canonical" href="${esc(canon)}"><meta property="og:url" content="${esc(canon)}">
+${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}`;
+  html = html.replace(/<!--OG-->[\s\S]*?<!--\/OG-->/, () => og);
   send(res, 200, html, MIME['.html']);
 }
 
-const SPA = /^\/(|explore|game|submit|about|legal|a11y|pair\/[\w-]+)\/?$/;
+const SPA = /^\/(|explore|game|submit|about|legal|a11y|random|pair\/[\w-]+)\/?$/;
 
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://x');
@@ -124,12 +176,14 @@ http.createServer(async (req, res) => {
       const r = await fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${id}`);
       if (!r.ok) return send(res, 404, { error: 'הסרטון לא נמצא או שלא ניתן להטמיע אותו' });
       const j = await r.json();
-      return send(res, 200, { id, title: j.title, author: j.author_name, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` });
+      const meta = guessMeta(j.title, j.author_name);
+      Object.assign(meta, await guessYear(id, meta.artist, meta.title));
+      return send(res, 200, { id, title: j.title, author: j.author_name, thumb: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, meta });
     }
 
     if (p === '/api/submissions' && req.method === 'POST') {
       if (!flags().submissions) return send(res, 403, { error: 'ההגשות סגורות כרגע' });
-      if (limited(req, 'sub', 5, 60 * 60 * 1000)) return send(res, 429, { error: 'הגעתם למגבלת ההגשות לשעה' });
+      if (over(req, 'sub', 10, 60 * 60 * 1000)) return send(res, 429, { error: 'הגעתם למגבלה של 10 הגשות בשעה. נסו שוב מאוחר יותר' });
       const b = await body(req);
       if (b.website) return send(res, 200, { ok: true }); // מלכודת בוטים
       const kind = b.kind === 'timing' ? 'timing' : 'pair';
@@ -156,6 +210,7 @@ http.createServer(async (req, res) => {
         if (dup) return send(res, 409, { error: 'הזוג הזה כבר קיים באתר', pairId: dup.id });
       }
       const subs = read('submissions.json', []); subs.push(sub); write('submissions.json', subs);
+      record(req, 'sub');
       return send(res, 200, { ok: true });
     }
 
@@ -186,8 +241,28 @@ http.createServer(async (req, res) => {
       if (route === 'pair') { // עדכון שדות זוג (הסתרה, טקסט, תגובת יוצר)
         const pairs = read('pairs.json', []); const x = pairs.find(q => q.id === b.id);
         if (!x) return send(res, 404, { error: 'זוג לא נמצא' });
-        for (const k of ['hidden', 'summary', 'detail', 'creatorNote', 'status', 'featured']) if (k in b) x[k] = b[k];
+        const ST = ['official', 'sample', 'ruled', 'settled', 'media', 'community'];
+        const DM = ['melody', 'chorus', 'intro', 'beat', 'chords', 'lyrics', 'production', 'sample'];
+        for (const k of ['hidden', 'featured']) if (k in b) x[k] = !!b[k];
+        for (const [k, n] of [['summary', 300], ['detail', 2000], ['outcome', 200], ['creatorNote', 1000]]) if (k in b) x[k] = clean(b[k], n);
+        if ('status' in b && ST.includes(b.status)) x.status = b.status;
+        if ('region' in b && ['il', 'intl'].includes(b.region)) x.region = b.region;
+        if (Array.isArray(b.dims)) { const d = b.dims.filter(v => DM.includes(v)); if (d.length) x.dims = d; }
+        if (Array.isArray(b.sources)) {
+          const bad = b.sources.find(q => !/^https?:\/\/[^\s<>"']+$/i.test(q?.url || ''));
+          if (bad) return send(res, 400, { error: 'כל מקור צריך קישור שמתחיל ב־http:// או https://' });
+          x.sources = b.sources.slice(0, 10).map(q => ({ title: clean(q.title, 160) || clean(q.url, 160), url: clean(q.url, 400) }));
+        }
+        if (x.summary.length < 10) return send(res, 400, { error: 'התיאור הקצר צריך להיות לפחות משפט אחד' });
         write('pairs.json', pairs); return send(res, 200, x);
+      }
+      if (route === 'song') { // תיקון שם, אמן או שנה של שיר
+        const songs = read('songs.json', []); const x = songs.find(q => q.id === b.id);
+        if (!x) return send(res, 404, { error: 'שיר לא נמצא' });
+        if ('title' in b && clean(b.title, 120)) x.title = clean(b.title, 120);
+        if ('artist' in b) x.artist = clean(b.artist, 120);
+        if ('year' in b) { const y = parseInt(b.year); x.year = y >= 1900 && y <= 2100 ? y : null; }
+        write('songs.json', songs); return send(res, 200, x);
       }
       if (route === 'submission') {
         const subs = read('submissions.json', []); const s = subs.find(q => q.id === b.id);
@@ -234,7 +309,12 @@ http.createServer(async (req, res) => {
 
     // ----- דפים -----
     if (p === '/admin') return send(res, 200, fs.readFileSync(path.join(PUB, 'admin.html'), 'utf8'), MIME['.html']);
-    if (SPA.test(p)) return page(res, (p.match(/^\/pair\/([\w-]+)/) || [])[1]);
+    if (p === '/robots.txt') return send(res, 200, `User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${baseUrl(req)}/sitemap.xml\n`, 'text/plain; charset=utf-8');
+    if (p === '/sitemap.xml') {
+      const base = baseUrl(req), urls = ['/', '/explore', '/game', '/about', ...publicData().pairs.map(x => '/pair/' + x.id)];
+      return send(res, 200, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(base + u)}</loc></url>`).join('\n')}\n</urlset>\n`, 'application/xml; charset=utf-8');
+    }
+    if (SPA.test(p)) return page(res, (p.match(/^\/pair\/([\w-]+)/) || [])[1], req, p);
 
     // ----- קבצים סטטיים -----
     const f = path.normalize(path.join(PUB, p));
@@ -247,5 +327,6 @@ http.createServer(async (req, res) => {
   }
 }).listen(PORT, () => {
   console.log(`\n  נשמע מוכר רץ על http://localhost:${PORT}`);
-  console.log(`  ניהול: http://localhost:${PORT}/admin   (קוד גישה בקובץ data/.admin-token)\n`);
+  console.log(`  ניהול: http://localhost:${PORT}/admin   (קוד גישה בקובץ data/.admin-token)`);
+  console.log(`  כניסה לניהול בלי קוד: http://localhost:${PORT}/admin#t=${ADMIN_TOKEN}\n`);
 });

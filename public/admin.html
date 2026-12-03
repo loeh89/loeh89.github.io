@@ -27,7 +27,7 @@
 <main id="main" tabindex="-1">
   <section id="login" class="form" style="max-width:420px;margin-top:40px">
     <h1>כניסה לניהול</h1>
-    <div class="field"><label for="tok">קוד גישה</label><input id="tok" class="input" type="password" autocomplete="off" dir="ltr"><span class="hint">הקוד נמצא בקובץ <code>data/.admin-token</code> בתיקיית הפרויקט.</span></div>
+    <div class="field"><label for="tok">קוד גישה</label><input id="tok" class="input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="הדביקו או הקלידו את הקוד"><span class="hint">הקוד נמצא בקובץ המוסתר <code>data/.admin-token</code>. אפשר גם להיכנס בלי קוד, דרך קישור הכניסה שהשרת מדפיס כשהוא עולה.</span></div>
     <button class="btn primary" id="go">כניסה</button><p id="lerr" class="err"></p>
   </section>
   <section id="app" hidden>
