@@ -4,6 +4,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 4545;
 const ROOT = __dirname;
@@ -12,7 +13,20 @@ const DATA = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.jo
 
 // ---------- אחסון JSON פשוט ----------
 const read = (f, def) => { try { return JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')); } catch { return def; } };
-const write = (f, v) => { const p = path.join(DATA, f); fs.writeFileSync(p + '.tmp', JSON.stringify(v, null, 2)); fs.renameSync(p + '.tmp', p); };
+const BACKUP = path.join(DATA, 'backups'), lastBackup = {};
+function backup(f) {
+  const src = path.join(DATA, f), now = Date.now();
+  if (!fs.existsSync(src) || now - (lastBackup[f] || 0) < 10 * 60 * 1000) return;
+  try {
+    fs.mkdirSync(BACKUP, { recursive: true });
+    const stamp = new Date(now).toISOString().replace(/[:.]/g, '-');
+    fs.copyFileSync(src, path.join(BACKUP, `${f.replace(/\.json$/, '')}.${stamp}.json`));
+    lastBackup[f] = now;
+    const mine = fs.readdirSync(BACKUP).filter(x => x.startsWith(f.replace(/\.json$/, '') + '.')).sort();
+    mine.slice(0, Math.max(0, mine.length - 30)).forEach(x => fs.unlinkSync(path.join(BACKUP, x)));
+  } catch (e) { console.error('גיבוי נכשל:', e.message); }
+}
+const write = (f, v) => { const p = path.join(DATA, f); if (f !== 'votes.json') backup(f); fs.writeFileSync(p + '.tmp', JSON.stringify(v, null, 2)); fs.renameSync(p + '.tmp', p); };
 
 const flags = () => read('flags.json', {});
 const tokenFile = path.join(DATA, '.admin-token');
@@ -76,10 +90,25 @@ async function guessYear(id, artist, title) {
 
 // ---------- עזרים ----------
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
-const send = (res, code, body, type = 'application/json; charset=utf-8') => {
+// מדיניות תוכן: רק האתר עצמו, נגן YouTube, תמונות ממוזערות של YouTube וגופני Google
+const CSP = ["default-src 'self'", "script-src 'self' https://www.youtube.com https://s.ytimg.com", "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
+  "img-src 'self' data: https://i.ytimg.com", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com", "font-src https://fonts.gstatic.com",
+  "connect-src 'self'", "frame-ancestors 'self'", "base-uri 'self'", "form-action 'self'", "object-src 'none'"].join('; ');
+const SEC = {
+  'X-Content-Type-Options': 'nosniff',
   // Referer חייב לעבור ל־YouTube (דרישת Required Minimum Functionality), לכן לא no-referrer
-  res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' });
-  res.end(typeof body === 'string' ? body : JSON.stringify(body));
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Content-Security-Policy': CSP,
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+};
+const COMPRESSIBLE = /^(text\/|application\/(json|javascript|xml|manifest\+json)|image\/svg)/;
+const gzipOK = (req, type) => /\bgzip\b/.test(req?.headers['accept-encoding'] || '') && COMPRESSIBLE.test(type);
+const send = (res, code, body, type = 'application/json; charset=utf-8') => {
+  let out = typeof body === 'string' ? body : JSON.stringify(body);
+  const h = { 'Content-Type': type, 'Cache-Control': 'no-store', ...SEC, Vary: 'Accept-Encoding' };
+  if (Buffer.byteLength(out) > 1024 && gzipOK(res.req, type)) { out = zlib.gzipSync(out); h['Content-Encoding'] = 'gzip'; }
+  res.writeHead(code, h);
+  res.end(out);
 };
 const body = req => new Promise((ok, bad) => {
   let s = ''; req.on('data', c => { s += c; if (s.length > 20000) { bad(new Error('too big')); req.destroy(); } });
@@ -319,7 +348,12 @@ http.createServer(async (req, res) => {
     // ----- קבצים סטטיים -----
     const f = path.normalize(path.join(PUB, p));
     if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return send(res, 404, 'לא נמצא', 'text/plain; charset=utf-8');
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    const stt = fs.statSync(f), type = MIME[path.extname(f)] || 'application/octet-stream';
+    const etag = `"${stt.size.toString(36)}-${Math.floor(stt.mtimeMs).toString(36)}"`;
+    const h = { 'Content-Type': type, 'Cache-Control': 'no-cache', ETag: etag, Vary: 'Accept-Encoding', ...SEC };
+    if (req.headers['if-none-match'] === etag) { res.writeHead(304, h); return res.end(); }
+    if (gzipOK(req, type) && stt.size > 1024) { h['Content-Encoding'] = 'gzip'; res.writeHead(200, h); return fs.createReadStream(f).pipe(zlib.createGzip()).pipe(res); }
+    res.writeHead(200, h);
     fs.createReadStream(f).pipe(res);
   } catch (e) {
     console.error(e);

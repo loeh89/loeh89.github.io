@@ -4,3 +4,5 @@ data/.admin-token
 data/*.tmp
 .DS_Store
 node_modules/
+# גיבויים אוטומטיים של הנתונים (נשמרים רק במחשב)
+data/backups/

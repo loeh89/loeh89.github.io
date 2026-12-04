@@ -1,6 +1,6 @@
 /* Service worker: האתר נפתח גם בלי רשת, עם הנתונים האחרונים שנטענו.
    רשת קודם (כדי שתמיד יוצג התוכן העדכני), ומטמון רק כגיבוי. YouTube ופעולות כתיבה לא נשמרים. */
-const CACHE = 'sf-v1';
+const CACHE = 'sf-v2';
 const SHELL = ['/', '/app.js', '/app.css', '/icon.svg', '/icon-192.png', '/manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

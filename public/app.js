@@ -490,7 +490,7 @@ function pageExplore() {
     <section class="pair-head"><h1>כל הזוגות</h1><p class="muted">${pairs.length} זוגות. כל זוג מסומן לפי מה שידוע עליו: עיבוד, דגימה, פסק דין, הסדר או אזכור בתקשורת.</p></section>
     <div class="explore-bar">
       <label class="sr" for="q">חיפוש שיר או אמן</label>
-      <input id="q" class="search" type="search" placeholder="חיפוש שיר או אמן…" value="${esc(st.text)}">
+      <input id="q" class="search" type="search" placeholder="חיפוש שיר, אמן או נושא…" value="${esc(st.text)}">
       <label class="sr" for="sort">מיון</label>
       <select id="sort" class="input sort">
         <option value="default">מיון: מומלץ</option><option value="new">השיר המאוחר: מהחדש לישן</option><option value="old">השיר המוקדם: מהישן לחדש</option><option value="gap">הפער הגדול ביותר בשנים</option><option value="az">לפי שם השיר</option>
@@ -520,7 +520,7 @@ function pageExplore() {
   const draw = () => {
     const t = norm(st.text.trim());
     const list = pairs.filter(p => (st.r === 'all' || p.region === st.r) && (st.s === 'all' || p.status === st.s) && (st.d === 'all' || p.dims.includes(st.d)) &&
-      (!t || [S.songs[p.a], S.songs[p.b]].some(s => norm(s.title + ' ' + s.artist).includes(t)))).sort(sorters[st.sort] || sorters.default);
+      (!t || [S.songs[p.a], S.songs[p.b]].some(s => norm(s.title + ' ' + s.artist).includes(t)) || norm(p.summary + ' ' + (p.detail || '')).includes(t))).sort(sorters[st.sort] || sorters.default);
     $('#list').innerHTML = list.length ? list.map(card).join('') : `<div class="empty">לא נמצאו זוגות. נסו סינון אחר${S.flags.submissions ? ', או <a href="/submit" data-link>שתפו זוג חדש</a>' : ''}.</div>`;
     $('#count').textContent = list.length === pairs.length ? `מוצגים כל ${pairs.length} הזוגות` : `${list.length} מתוך ${pairs.length} זוגות`;
     sync();
@@ -566,6 +566,7 @@ function pagePair(id) {
             ${p.outcome ? `<dt>תוצאה / מצב</dt><dd>${esc(p.outcome)}</dd>` : ''}
             <dt>${pairLabels(p)[0]}</dt><dd><span dir="auto">${esc(A.title)}</span>, <span dir="auto">${esc(A.artist)}</span> (${A.year || '—'})</dd>
             <dt>${pairLabels(p)[1]}</dt><dd><span dir="auto">${esc(B.title)}</span>, <span dir="auto">${esc(B.artist)}</span> (${B.year || '—'})</dd>
+            ${A.year && B.year ? `<dt>הפער</dt><dd>${B.year - A.year === 0 ? 'יצאו באותה שנה' : B.year - A.year === 1 ? 'שנה אחת' : B.year - A.year === 2 ? 'שנתיים' : `${B.year - A.year} שנים`}</dd>` : ''}
           </dl>
           ${p.sources?.length ? `<h3 style="margin-top:14px">מקורות</h3><ul class="sources">${p.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">${esc(s.title)} ↗</a></li>`).join('')}</ul>` : ''}
           ${p.creatorNote ? `<h3 style="margin-top:14px">עמדת היוצרים</h3><p>${esc(p.creatorNote)}</p>` : ''}
@@ -918,7 +919,11 @@ document.addEventListener('click', e => {
 window.addEventListener('popstate', route);
 
 // ---------- ערכת נושא ----------
-const applyTheme = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; };
+const applyTheme = t => {
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  const light = t ? t === 'light' : matchMedia('(prefers-color-scheme: light)').matches;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = light ? '#f6f5f2' : '#0b0d14';
+};
 applyTheme(store.get('theme', null));
 const themeBtn = $('#themeBtn');
 if (themeBtn) themeBtn.onclick = () => {
