@@ -6,3 +6,4 @@ data/*.tmp
 node_modules/
 # גיבויים אוטומטיים של הנתונים (נשמרים רק במחשב)
 data/backups/
+dist/

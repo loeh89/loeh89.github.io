@@ -47,9 +47,14 @@ async function api(path, opts = {}) {
   if (!r.ok) throw Object.assign(new Error(j.error || 'שגיאה'), { status: r.status, body: j });
   return j;
 }
+// גרסה סטטית (GitHub Pages): אין שרת, הנתונים בקובץ, ופניות נפתחות כ־issue במאגר
+const STATIC = !!document.querySelector('meta[name="sf-static"]');
+const REPO = document.querySelector('meta[name="sf-repo"]')?.content || '';
+const openIssue = (title, bodyText) => window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(bodyText)}`, '_blank', 'noopener');
+const STATIC_NOTE = '<p class="hint" style="margin:0">הפנייה תיפתח בחלון חדש כ־issue ציבורי ב־GitHub (נדרש חשבון GitHub). אל תכתבו בה פרטים אישיים.</p>';
 async function load() {
   const ids = Object.keys(voted()).join(',');
-  S.data = await api('/api/data?voted=' + encodeURIComponent(ids));
+  S.data = STATIC ? await api('/data.json') : await api('/api/data?voted=' + encodeURIComponent(ids));
   S.songs = Object.fromEntries(S.data.songs.map(s => [s.id, s]));
   S.flags = S.data.flags || {};
   $$('[data-flag]').forEach(el => el.hidden = !S.flags[el.dataset.flag]);
@@ -648,6 +653,7 @@ function openFix(p) {
   box.innerHTML = `<div style="margin-top:14px" class="form">
     <p class="muted" style="margin:0">נגנו כל שיר בנגן שלמעלה, ולחצו "סמנו התחלה/סוף כאן" בדיוק ברגע הדומה. אחר כך שלחו.</p>
     <p class="num" data-fixvals></p>
+    ${STATIC ? STATIC_NOTE : ''}
     <button class="btn primary" data-sendfix>שליחת התזמון לבדיקה</button></div>`;
   const segs = { a: { ...p.segA }, b: { ...p.segB } };
   const show = () => $('[data-fixvals]').textContent = `${pairLabels(p)[0]} ${fmt(segs.a.start)}–${fmt(segs.a.end)} · ${pairLabels(p)[1]} ${fmt(segs.b.start)}–${fmt(segs.b.end)}`;
@@ -657,6 +663,11 @@ function openFix(p) {
   if (keep && keep !== current) keep.destroy();
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   $('[data-sendfix]').onclick = async () => {
+    if (STATIC) {
+      const [la, lb] = pairLabels(p);
+      openIssue(`הצעת תזמון: ${S.songs[p.b].title} מול ${S.songs[p.a].title}`, `זוג: ${location.origin}/pair/${p.id}\n\n${la}: ${fmt(segs.a.start)}–${fmt(segs.a.end)}\n${lb}: ${fmt(segs.b.start)}–${fmt(segs.b.end)}\n\n\`\`\`json\n${JSON.stringify({ pairId: p.id, segA: segs.a, segB: segs.b })}\n\`\`\``);
+      box.innerHTML = '<p class="okmsg">נפתח חלון GitHub עם ההצעה. תודה!</p>'; return;
+    }
     try {
       await api('/api/submissions', { method: 'POST', body: JSON.stringify({ kind: 'timing', pairId: p.id, a: { yt: S.songs[p.a].yt, seg: segs.a }, b: { yt: S.songs[p.b].yt, seg: segs.b } }) });
       box.innerHTML = '<p class="okmsg">תודה! התזמון נשלח לבדיקה.</p>';
@@ -671,11 +682,16 @@ function openReport(p, type) {
     <h3>${titles[type]}</h3>
     ${type === 'creator' ? '<p class="muted" style="margin:0">אם אתם יוצרים, מפיקים או מייצגים של אחד השירים, נשמח לפרסם את ההקשר מנקודת המבט שלכם. ההודעה תיבדק ותתווסף לעמוד.</p>' : ''}
     <div class="field"><label for="rm">פרטים</label><textarea id="rm" class="input" required minlength="5"></textarea></div>
-    <div class="field"><label for="rc">דרך ליצור קשר (רשות)</label><input id="rc" class="input" autocomplete="email"><span class="hint">משמש רק כדי לחזור אליכם בנוגע לפנייה, ונמחק בסיום הטיפול.</span></div>
+    ${STATIC ? STATIC_NOTE : `<div class="field"><label for="rc">דרך ליצור קשר (רשות)</label><input id="rc" class="input" autocomplete="email"><span class="hint">משמש רק כדי לחזור אליכם בנוגע לפנייה, ונמחק בסיום הטיפול.</span></div>`}
     <button class="btn primary">שליחה</button><p data-rmsg></p></form>`;
   $('#rm').focus();
   $('[data-rform]').onsubmit = async e => {
     e.preventDefault();
+    if (STATIC) {
+      const pt = p ? `${S.songs[p.b].title} מול ${S.songs[p.a].title}` : 'כללי';
+      openIssue(`${titles[type]}: ${pt}`, `${$('#rm').value}\n\n${p ? `זוג: ${location.origin}/pair/${p.id}` : ''}`);
+      box.innerHTML = '<p class="okmsg">נפתח חלון GitHub עם הפנייה. תודה!</p>'; return;
+    }
     try {
       await api('/api/report', { method: 'POST', body: JSON.stringify({ type, pairId: p?.id || '', message: $('#rm').value, contact: $('#rc').value }) });
       box.innerHTML = '<p class="okmsg">התקבל, תודה. נטפל בפנייה בהקדם.</p>';
