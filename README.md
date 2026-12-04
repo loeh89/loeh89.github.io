@@ -43,14 +43,14 @@ node tools/add-candidates.js candidates.json --dry-run
 
 ## האתר הציבורי (GitHub Pages)
 האתר עולה לכתובת https://loeh89.github.io כגרסה סטטית, בלי שרת:
-- בכל דחיפה ל־`main`, GitHub Actions מריץ `node tools/build-static.js dist` ומפרסם את התוצאה (`.github/workflows/pages.yml`).
-- הגרסה הציבורית אוצרותית: רק זוגות official, sample, ruled ו־settled, בלי ציון ציבורי ובלי הגשות. המתגים קבועים ב־`PUBLIC_FLAGS` שבסקריפט, ולא משפיעים על השרת המקומי.
+- `node tools/publish.js` בונה את האתר (`tools/build-static.js`) ודוחף אותו לענף `gh-pages`, ש־GitHub Pages מגיש ממנו. העדכון מופיע תוך דקה־שתיים.
+- הגרסה הציבורית אוצרותית: רק זוגות official, sample, ruled ו־settled, בלי ציון ציבורי ובלי הגשות. המתגים קבועים ב־`PUBLIC_FLAGS` שבסקריפט הבנייה, ולא משפיעים על השרת המקומי.
 - דיווח על טעות, בקשת הסרה והצעת תזמון נפתחים באתר הציבורי כ־issue במאגר.
-- הניהול נשאר מקומי: מריצים `node server.js`, מאשרים ב־`/admin`, ואז שומרים ודוחפים:
+- הניהול נשאר מקומי: מריצים `node server.js`, מאשרים ב־`/admin`, ואז שומרים, דוחפים ומפרסמים:
   ```bash
-  git add -A && git commit -m "עדכון זוגות" && git push
+  git add -A && git commit -m "עדכון זוגות" && git push && node tools/publish.js
   ```
-- לבדיקה מקומית של הבנייה: `node tools/build-static.js /tmp/sf-dist`.
+- לבדיקה מקומית של הבנייה בלי לפרסם: `node tools/build-static.js /tmp/sf-dist`.
 
 ## לפני עלייה לאוויר (לפי פסק הדין)
 1. לאמת בהאזנה לפחות 10 זוגות דרך `/admin`, בלשונית "אימות תזמונים".
