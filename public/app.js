@@ -87,6 +87,8 @@ class Compare {
     this.dual = !!S.flags.abSync && !isIOS;
     this.players = {}; this.ready = { a: false, b: false }; this.failed = { a: false, b: false };
     this.heard = { a: 0, b: 0 }; this.hold = { a: false, b: false };
+    // פרסומות של YouTube: בזמן פרסומת השעון של הנגן סופר את הפרסומת, ולכן מקפיאים את שעון הקטע
+    this.durs = {}; this.ad = { a: false, b: false }; this.lastT = {}; this.adRun = {};
     this.render();
     if (consented()) this.mount();
   }
@@ -103,6 +105,7 @@ class Compare {
         <div class="deck-head"><span class="deck-label">${this.label(side)}</span><div class="deck-title">${title}</div>${this.cfg.neutral ? '' : `<span class="deck-year">${s.year || ''}</span>`}</div>
         <div class="frame">
           <div class="yt" id="yt-${this.uid}-${side}"></div>
+          <div class="adnote" data-ad="${side}" hidden>פרסומת של YouTube. הקטע הדומה יתחיל מיד אחריה.</div>
           ${consented() ? '' : `<div class="consent" style="background-image:url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)"></div>`}
           <button class="cue" data-cue="${side}" type="button">
             <span class="cue-btn" aria-hidden="true">${ICON.play}</span>
@@ -188,7 +191,8 @@ class Compare {
   }
   drawMap(side) {
     const m = $(`[data-map="${side}"]`, this.root), P = this.players[side];
-    const d = P && this.ready[side] && P.getDuration ? P.getDuration() : 0;
+    if (!this.durs[side] && P && this.ready[side] && P.getDuration) { const d0 = P.getDuration(); if (d0) this.durs[side] = d0; }
+    const d = this.durs[side] || 0;
     if (!m || !d) return;
     const seg = this.segs[side], pct = x => Math.max(0, Math.min(100, x / d * 100));
     const seg_el = $('i', m); seg_el.style.insetInlineStart = pct(seg.start) + '%'; seg_el.style.width = Math.max(1.5, pct(seg.end) - pct(seg.start)) + '%';
@@ -229,7 +233,32 @@ class Compare {
     await this.mount();
     for (let i = 0; i < 60 && !(this.ready.a || this.failed.a) || !(this.ready.b || this.failed.b); i++) { await new Promise(r => setTimeout(r, 100)); if (i > 58) break; }
   }
-  offset(side) { const p = this.players[side]; if (!p || !this.ready[side]) return 0; return Math.max(0, p.getCurrentTime() - this.segs[side].start); }
+  offset(side) { const p = this.players[side]; if (!p || !this.ready[side] || this.ad[side]) return 0; return Math.max(0, p.getCurrentTime() - this.segs[side].start); }
+  // זיהוי פרסומת: משך שונה מהשיר, או שעון שמתקדם בזמן שהנגן מדווח "לא התחיל"
+  inAd(side) {
+    const p = this.players[side]; if (!p || !this.ready[side] || !p.getPlayerState) return false;
+    const st = p.getPlayerState(), t = p.getCurrentTime(), d = p.getDuration ? p.getDuration() : 0, known = this.durs[side];
+    const moving = this.lastT[side] !== undefined && Math.abs(t - this.lastT[side]) > 0.01;
+    this.lastT[side] = t;
+    if (known && d > 0 && Math.abs(d - known) > 2) { this.adRun[side] = 3; return true; }
+    // ריכוך: קפיצה בודדת של השעון (למשל seekTo לפני הנגינה) אינה פרסומת. נכנסים אחרי 2 טיקים, יוצאים אחרי 3
+    const raw = st === -1 && moving;
+    this.adRun[side] = raw ? Math.min(3, (this.adRun[side] || 0) + 1) : Math.max(0, (this.adRun[side] || 0) - 1);
+    return this.ad[side] ? this.adRun[side] > 0 : this.adRun[side] >= 2;
+  }
+  setAd(side, on) {
+    if (this.ad[side] === on) return;
+    this.ad[side] = on;
+    const n = $(`[data-ad="${side}"]`, this.root); if (n) n.hidden = !on;
+    if (on) { live(`פרסומת של YouTube ב${this.label(side)}. הקטע יתחיל אחריה.`); return; }
+    // הפרסומת נגמרה: חוזרים לתחילת הקטע (או לנקודה של השיר השני, כששניהם מתנגנים יחד)
+    const p = this.players[side], other = side === 'a' ? 'b' : 'a';
+    const off = this.dual && !this.solo && !this.ad[other] ? Math.min(this.offset(other), this.len(side) - 0.2) : 0;
+    this.cmdAt = Date.now();
+    const audible = this.playing && (this.mode === 'mix' || (this.dual && !this.solo) || side === this.active);
+    p.seekTo(this.segs[side].start + off, true);
+    if (audible) { p.playVideo(); if ((this.dual && !this.solo) || this.mode === 'mix') this.applyVolumes(); } else p.pauseVideo();
+  }
   len(side) { const s = this.segs[side]; return Math.max(1, s.end - s.start); }
   seekBoth(off, from) {
     this.cmdAt = Date.now();
@@ -348,6 +377,8 @@ class Compare {
     if (!document.body.contains(this.root)) return this.destroy();
     for (const side of ['a', 'b']) {
       const p = this.players[side]; if (!p || !this.ready[side] || !p.getCurrentTime) continue;
+      this.setAd(side, this.inAd(side));
+      if (this.ad[side]) continue;
       const off = this.offset(side), L = this.len(side), f = Math.min(1, off / L);
       const bars = $$(`[data-tl="${side}"] i`, this.root); const n = Math.round(f * bars.length);
       bars.forEach((el, i) => el.classList.toggle('p', i < n));
@@ -361,7 +392,7 @@ class Compare {
     // שומר: רק מה שאמור להתנגן מתנגן. seekTo על נגן שלא התחיל מפעיל אותו, ולכן עוצרים אותו מיד.
     // נגינה שהתחילה מכפתור הנגן של YouTube עצמו (בלי פקודה שלנו לאחרונה) מאומצת כבחירת המשתמש.
     for (const side of ['a', 'b']) {
-      const p = this.players[side]; if (!p || !this.ready[side] || !p.getPlayerState) continue;
+      const p = this.players[side]; if (!p || !this.ready[side] || !p.getPlayerState || this.ad[side]) continue;
       const stt = p.getPlayerState();
       if (stt === 2) this.hold[side] = false;
       if (stt !== 1) continue;
@@ -377,6 +408,7 @@ class Compare {
       this.setPlayBtn(); this.markDecks();
     }
     if (!this.playing) return;
+    if (this.ad.a || this.ad.b) return;
     const act = this.active, L = this.len(act), off = this.offset(act);
     if (this.mode === 'seq') {
       if (off >= L) {

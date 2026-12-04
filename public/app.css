@@ -357,3 +357,7 @@ fieldset{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;m
 }
 /* במשחק השכבה אטומה, כדי שכותרת הסרטון לא תסגיר את התשובה */
 .compare.neutral .cue,.compare.neutral .cue.sw{background:#0b0d14}
+
+/* הודעה בזמן פרסומת של YouTube */
+.adnote{position:absolute;top:8px;inset-inline:8px;z-index:3;margin:0 auto;width:fit-content;max-width:calc(100% - 16px);padding:6px 12px;border-radius:999px;background:rgba(5,6,10,.85);color:#fff;font-size:.8rem;font-weight:700;text-align:center;pointer-events:none}
+.adnote[hidden]{display:none}
