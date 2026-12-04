@@ -22,7 +22,8 @@ execFileSync(process.execPath, [path.join(__dirname, 'build-static.js'), out], {
 const src = git(['rev-parse', '--short', 'HEAD']);
 git(['init', '-q', '-b', 'gh-pages'], out);
 git(['add', '-A'], out);
-git(['-c', 'user.name=' + git(['config', 'user.name']), '-c', 'user.email=' + git(['config', 'user.email']), 'commit', '-q', '-m', `פרסום מתוך ${src}`], out);
+// אותו שם מחבר כמו בקומיט האחרון ב־main (לא תמיד מוגדר git config)
+git(['-c', 'user.name=' + git(['log', '-1', '--format=%an']), '-c', 'user.email=' + git(['log', '-1', '--format=%ae']), 'commit', '-q', '-m', `פרסום מתוך ${src}`], out);
 git(['push', '-q', '--force', remote, 'gh-pages'], out);
 fs.rmSync(out, { recursive: true, force: true });
 console.log(`פורסם: https://${owner}.github.io (מתוך ${src}). העדכון מופיע באתר תוך דקה־שתיים.`);
