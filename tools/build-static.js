@@ -10,6 +10,8 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'dist'));
 const SITE = (process.env.SITE_URL || 'https://loeh89.github.io').replace(/\/+$/, '');
 const REPO = process.env.GITHUB_REPOSITORY || 'loeh89/loeh89.github.io';
+// כתובת השרת בענן לדיווחים ולהצעות תזמון (ריק = פניות דרך GitHub issues)
+const API = process.env.SF_API ?? (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'cloud.json'), 'utf8')).api; } catch { return ''; } })();
 const PORT = 41000 + Math.floor(Math.random() * 2000);
 
 // מתגי האתר הציבורי: רק official, sample, ruled ו־settled, בלי ציון ציבורי, ובלי מה שדורש שרת
@@ -30,7 +32,7 @@ async function main() {
     fs.rmSync(OUT, { recursive: true, force: true });
     fs.mkdirSync(OUT, { recursive: true });
     const put = (rel, body) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, body); };
-    const meta = `<meta name="sf-static" content="1"><meta name="sf-repo" content="${REPO}">`;
+    const meta = `<meta name="sf-static" content="1"><meta name="sf-repo" content="${REPO}">${API ? `<meta name="sf-api" content="${API}">` : ''}`;
     const html = s => s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + meta);
 
     const data = await get('/api/data');

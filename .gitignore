@@ -7,3 +7,7 @@ node_modules/
 # גיבויים אוטומטיים של הנתונים (נשמרים רק במחשב)
 data/backups/
 dist/
+# קוד הגישה לתיבת הדואר בענן (Supabase)
+data/.cloud-admin-token
+# פניות של גולשים (עשויות לכלול פרטי קשר): נשמרות רק במחשב, לא במאגר הציבורי
+data/reports.json

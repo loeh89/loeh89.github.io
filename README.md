@@ -45,12 +45,21 @@ node tools/add-candidates.js candidates.json --dry-run
 האתר עולה לכתובת https://loeh89.github.io כגרסה סטטית, בלי שרת:
 - `node tools/publish.js` בונה את האתר (`tools/build-static.js`) ודוחף אותו לענף `gh-pages`, ש־GitHub Pages מגיש ממנו. העדכון מופיע תוך דקה־שתיים.
 - הגרסה הציבורית אוצרותית: רק זוגות official, sample, ruled ו־settled, בלי ציון ציבורי ובלי הגשות. המתגים קבועים ב־`PUBLIC_FLAGS` שבסקריפט הבנייה, ולא משפיעים על השרת המקומי.
-- דיווח על טעות, בקשת הסרה והצעת תזמון נפתחים באתר הציבורי כ־issue במאגר.
-- הניהול נשאר מקומי: מריצים `node server.js`, מאשרים ב־`/admin`, ואז שומרים, דוחפים ומפרסמים:
+- דיווח על טעות, בקשת הסרה והצעת תזמון נשלחים לשרת קטן בענן (ראו בהמשך). אם הוא לא זמין, הגולש מקבל קישור לפתוח issue במאגר.
+- הניהול נשאר מקומי: מריצים `node server.js`, מושכים את הפניות מהענן, מאשרים ב־`/admin`, ואז שומרים, דוחפים ומפרסמים:
   ```bash
   git add -A && git commit -m "עדכון זוגות" && git push && node tools/publish.js
   ```
 - לבדיקה מקומית של הבנייה בלי לפרסם: `node tools/build-static.js /tmp/sf-dist`.
+
+## השרת בענן (Supabase)
+פרויקט Supabase נפרד בשם `sounds-familiar` (`opanbrvnxkogvhfhnwwv`, פרנקפורט), בלי קשר לפרויקט של קול הנשמה. הוא מקבל רק את מה שגולשים שולחים באתר הציבורי, דיווחים והצעות תזמון, ושומר אותם עד שמושכים אותם למחשב.
+- הקוד: `supabase/functions/api/index.ts` (פונקציה אחת) ו־`supabase/migrations/` (טבלאות `inbox` ו־`hits`, עם RLS ובלי policies, כך שרק הפונקציה ניגשת אליהן). הכתובת נמצאת ב־`cloud.json`, והבנייה הסטטית מזריקה אותה לאתר.
+- משיכת פניות: `node tools/cloud-pull.js` מכניס אותן ל־`data/reports.json` ול־`data/submissions.json` ומוחק אותן מהענן. אפשר להוסיף `--dry-run` כדי רק לראות כמה ממתינות.
+- קוד הגישה לניהול בענן שמור ב־`data/.cloud-admin-token` (לא ב־git). סיסמת מסד הנתונים שמורה ב־`~/.config/sounds-familiar/db-password`, ואין בה צורך בשימוש רגיל.
+- עדכון הפונקציה: `supabase functions deploy api --use-api`. שינוי בטבלאות: קובץ חדש ב־`supabase/migrations/` ואז `supabase db push --remote`.
+- הגבלת קצב: 10 שליחות בשעה לכל כתובת IP. נשמרת רק טביעה מגובבת עם מלח של ה־IP, והיא נמחקת אחרי יום. `data/reports.json` (שעשוי לכלול פרטי קשר) לא נכנס ל־git.
+- פרויקט חינמי של Supabase מושהה אחרי שבוע בלי פעילות. אז האתר עובר אוטומטית ל־issues ב־GitHub, ומפעילים אותו מחדש מלוח הבקרה של Supabase.
 
 ## לפני עלייה לאוויר (לפי פסק הדין)
 1. לאמת בהאזנה לפחות 10 זוגות דרך `/admin`, בלשונית "אימות תזמונים".

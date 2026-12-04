@@ -42,7 +42,7 @@ const DIMS = { melody: 'מנגינה', chorus: 'פזמון', intro: 'פתיחה'
 const S = { data: null, songs: {}, flags: {} };
 const voted = () => store.get('voted', {});
 async function api(path, opts = {}) {
-  const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) } });
+  const r = await fetch(API && path.startsWith('/api/') ? API + path.slice(4) : path, { ...opts, headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) } });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.error || 'שגיאה'), { status: r.status, body: j });
   return j;
@@ -50,7 +50,14 @@ async function api(path, opts = {}) {
 // גרסה סטטית (GitHub Pages): אין שרת, הנתונים בקובץ, ופניות נפתחות כ־issue במאגר
 const STATIC = !!document.querySelector('meta[name="sf-static"]');
 const REPO = document.querySelector('meta[name="sf-repo"]')?.content || '';
-const openIssue = (title, bodyText) => window.open(`https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(bodyText)}`, '_blank', 'noopener');
+// באתר הסטטי, דיווחים והצעות תזמון נשלחים לשרת בענן (Supabase). אם הוא לא זמין, חוזרים ל־issue ב־GitHub
+const API = document.querySelector('meta[name="sf-api"]')?.content || '';
+const VIA_ISSUE = STATIC && !API;
+const down = e => !e.status || e.status >= 500;
+const issueUrl = (title, bodyText) => `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(bodyText)}`;
+const openIssue = (title, bodyText) => window.open(issueUrl(title, bodyText), '_blank', 'noopener');
+// אחרי שליחה שנכשלה כבר אין לחיצה של המשתמש, ודפדפנים חוסמים חלון חדש. לכן מציגים קישור ללחיצה
+const issueLink = (title, bodyText) => `<p class="okmsg">השרת לא זמין כרגע. <a href="${esc(issueUrl(title, bodyText))}" target="_blank" rel="noopener">פתחו את הפנייה ב־GitHub</a> (נדרש חשבון GitHub, והפנייה ציבורית).</p>`;
 const STATIC_NOTE = '<p class="hint" style="margin:0">הפנייה תיפתח בחלון חדש כ־issue ציבורי ב־GitHub (נדרש חשבון GitHub). אל תכתבו בה פרטים אישיים.</p>';
 async function load() {
   const ids = Object.keys(voted()).join(',');
@@ -684,7 +691,7 @@ function openFix(p) {
   box.innerHTML = `<div style="margin-top:14px" class="form">
     <p class="muted" style="margin:0">נגנו כל שיר בנגן שלמעלה, ולחצו "סמנו התחלה/סוף כאן" בדיוק ברגע הדומה. אחר כך שלחו.</p>
     <p class="num" data-fixvals></p>
-    ${STATIC ? STATIC_NOTE : ''}
+    ${VIA_ISSUE ? STATIC_NOTE : ''}
     <button class="btn primary" data-sendfix>שליחת התזמון לבדיקה</button></div>`;
   const segs = { a: { ...p.segA }, b: { ...p.segB } };
   const show = () => $('[data-fixvals]').textContent = `${pairLabels(p)[0]} ${fmt(segs.a.start)}–${fmt(segs.a.end)} · ${pairLabels(p)[1]} ${fmt(segs.b.start)}–${fmt(segs.b.end)}`;
@@ -693,16 +700,19 @@ function openFix(p) {
   mountCompare(el, p, { editable: true, onChange: s => { segs.a = s.a; segs.b = s.b; show(); } });
   if (keep && keep !== current) keep.destroy();
   el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const viaIssue = (link = false) => {
+    const [la, lb] = pairLabels(p);
+    const t = `הצעת תזמון: ${S.songs[p.b].title} מול ${S.songs[p.a].title}`, b = `זוג: ${location.origin}/pair/${p.id}\n\n${la}: ${fmt(segs.a.start)}–${fmt(segs.a.end)}\n${lb}: ${fmt(segs.b.start)}–${fmt(segs.b.end)}\n\n\`\`\`json\n${JSON.stringify({ pairId: p.id, segA: segs.a, segB: segs.b })}\n\`\`\``;
+    if (link) { box.innerHTML = issueLink(t, b); return; }
+    openIssue(t, b);
+    box.innerHTML = '<p class="okmsg">נפתח חלון GitHub עם ההצעה. תודה!</p>';
+  };
   $('[data-sendfix]').onclick = async () => {
-    if (STATIC) {
-      const [la, lb] = pairLabels(p);
-      openIssue(`הצעת תזמון: ${S.songs[p.b].title} מול ${S.songs[p.a].title}`, `זוג: ${location.origin}/pair/${p.id}\n\n${la}: ${fmt(segs.a.start)}–${fmt(segs.a.end)}\n${lb}: ${fmt(segs.b.start)}–${fmt(segs.b.end)}\n\n\`\`\`json\n${JSON.stringify({ pairId: p.id, segA: segs.a, segB: segs.b })}\n\`\`\``);
-      box.innerHTML = '<p class="okmsg">נפתח חלון GitHub עם ההצעה. תודה!</p>'; return;
-    }
+    if (VIA_ISSUE) return viaIssue();
     try {
       await api('/api/submissions', { method: 'POST', body: JSON.stringify({ kind: 'timing', pairId: p.id, a: { yt: S.songs[p.a].yt, seg: segs.a }, b: { yt: S.songs[p.b].yt, seg: segs.b } }) });
       box.innerHTML = '<p class="okmsg">תודה! התזמון נשלח לבדיקה.</p>';
-    } catch (e) { toast(e.message); }
+    } catch (e) { if (STATIC && down(e)) viaIssue(true); else toast(e.message); }
   };
 }
 
@@ -713,20 +723,26 @@ function openReport(p, type) {
     <h3>${titles[type]}</h3>
     ${type === 'creator' ? '<p class="muted" style="margin:0">אם אתם יוצרים, מפיקים או מייצגים של אחד השירים, נשמח לפרסם את ההקשר מנקודת המבט שלכם. ההודעה תיבדק ותתווסף לעמוד.</p>' : ''}
     <div class="field"><label for="rm">פרטים</label><textarea id="rm" class="input" required minlength="5"></textarea></div>
-    ${STATIC ? STATIC_NOTE : `<div class="field"><label for="rc">דרך ליצור קשר (רשות)</label><input id="rc" class="input" autocomplete="email"><span class="hint">משמש רק כדי לחזור אליכם בנוגע לפנייה, ונמחק בסיום הטיפול.</span></div>`}
+    ${VIA_ISSUE ? STATIC_NOTE : `<div class="field"><label for="rc">דרך ליצור קשר (רשות)</label><input id="rc" class="input" autocomplete="email"><span class="hint">משמש רק כדי לחזור אליכם בנוגע לפנייה, ונמחק בסיום הטיפול.</span></div>`}
     <button class="btn primary">שליחה</button><p data-rmsg></p></form>`;
   $('#rm').focus();
   $('[data-rform]').onsubmit = async e => {
     e.preventDefault();
-    if (STATIC) {
+    const viaIssue = (link = false) => {
       const pt = p ? `${S.songs[p.b].title} מול ${S.songs[p.a].title}` : 'כללי';
-      openIssue(`${titles[type]}: ${pt}`, `${$('#rm').value}\n\n${p ? `זוג: ${location.origin}/pair/${p.id}` : ''}`);
-      box.innerHTML = '<p class="okmsg">נפתח חלון GitHub עם הפנייה. תודה!</p>'; return;
-    }
+      const t = `${titles[type]}: ${pt}`, b = `${$('#rm').value}\n\n${p ? `זוג: ${location.origin}/pair/${p.id}` : ''}`;
+      if (link) { box.innerHTML = issueLink(t, b); return; }
+      openIssue(t, b);
+      box.innerHTML = '<p class="okmsg">נפתח חלון GitHub עם הפנייה. תודה!</p>';
+    };
+    if (VIA_ISSUE) return viaIssue();
     try {
       await api('/api/report', { method: 'POST', body: JSON.stringify({ type, pairId: p?.id || '', message: $('#rm').value, contact: $('#rc').value }) });
       box.innerHTML = '<p class="okmsg">התקבל, תודה. נטפל בפנייה בהקדם.</p>';
-    } catch (err) { $('[data-rmsg]').innerHTML = `<span class="err">${esc(err.message)}</span>`; }
+    } catch (err) {
+      if (STATIC && down(err)) return viaIssue(true);
+      $('[data-rmsg]').innerHTML = `<span class="err">${esc(err.message)}</span>`;
+    }
   };
 }
 
@@ -901,7 +917,8 @@ function pageLegal() {
   <li>ההצבעות משקפות התרשמות של גולשים בלבד, ואינן חוות דעת מקצועית.</li></ul>
   <h2 id="privacy">פרטיות</h2>
   <ul><li>אין הרשמה. להצבעה נשמר בדפדפן שלכם מזהה אקראי, ובשרת נשמרת רק טביעה מגובבת (hash) שלו כדי למנוע הצבעה כפולה. כתובת IP לא נשמרת.</li>
-  <li>הגבלת הקצב בשרת נעשית בזיכרון בלבד, ומתאפסת כל שעה.</li>
+  ${API ? `<li>דיווחים והצעות תזמון נשלחים לשרת שלנו אצל Supabase, באיחוד האירופי (פרנקפורט). הם נשמרים שם רק עד שאנחנו מעבירים אותם לטיפול, ואז נמחקים מהשרת.</li>
+  <li>כדי למנוע הצפה, השרת שומר לכל שליחה טביעה מגובבת (hash עם מפתח סודי) של כתובת ה־IP, ומוחק אותה אחרי יום. אנחנו לא שומרים את כתובת ה־IP עצמה, אבל לספק האירוח יש יומני גישה משלו.</li>` : `<li>הגבלת הקצב בשרת נעשית בזיכרון בלבד, ומתאפסת כל שעה.</li>`}
   <li>נגני YouTube נטענים רק אחרי שאתם לוחצים "טעינת הנגנים", מהדומיין youtube-nocookie.com. מאותו רגע חלה <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">מדיניות הפרטיות של Google</a>.</li>
   <li>פרטי קשר שתשאירו בטופס פנייה ישמשו רק כדי לחזור אליכם, ויימחקו בתום הטיפול. לבקשות עיון או מחיקה: דרך טופס הפנייה שלמטה.</li>
   <li>העדפות תצוגה, הסכמה לנגנים וניקוד המשחק נשמרים רק בדפדפן שלכם (localStorage).</li></ul>
