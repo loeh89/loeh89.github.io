@@ -297,11 +297,10 @@ class Compare {
     setTimeout(() => {
       if (tok !== this.playTok || !this.playing || this.active !== side) return;
       const P = this.players[side], st = P && P.getPlayerState ? P.getPlayerState() : 1;
-      if (st === 1 || st === 3) return;
-      this.blocked = { ...this.blocked, [side]: true };
-      this.playing = false; this.setPlayBtn(); this.markDecks();
-      toast('הדפדפן עצר את ההשמעה. לחצו על ▶ בתוך הסרטון כדי להתחיל.');
-    }, 3000);
+      // לא עוצרים ולא מסתירים: לפעמים YouTube מציג פרסומת לפני הקליפ, ואז המצב נראה כמו חסימה
+      if (st === 1 || st === 3 || P.getCurrentTime() > 0.5) return;
+      toast('אם ההשמעה לא התחילה, לחצו על ▶ בתוך הסרטון.');
+    }, 4000);
   }
   pause() {
     this.playing = false; this.setPlayBtn();
